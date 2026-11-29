@@ -284,8 +284,8 @@ section {
   position: absolute;
   top: var(--sq-top);
   left: var(--sq-left);
-  width: var(--sq-size);
-  height: var(--sq-size);
+  width: min(var(--sq-size), 30vw);
+  height: min(var(--sq-size), 30vw);
   border: 10px solid var(--coral);
   border-radius: 4px;
   opacity: 0.16;
