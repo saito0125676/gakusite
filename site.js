@@ -23,130 +23,39 @@
   }, { passive: true });
   window.addEventListener('resize', function () { requestAnimationFrame(runScroll); });
 
-  // ---------- ドット絵を描く(1 文字 = 1 マス。. は透明) ----------
-  var PAL = { K: C.ink, W: C.white, P: C.pool, O: C.orange, G: C.paper2 };
-  function drawSprite(canvas, rows, scale) {
-    scale = scale || 1;
-    canvas.width = rows[0].length * scale;
-    canvas.height = rows.length * scale;
-    var x = canvas.getContext('2d');
-    rows.forEach(function (row, y) {
-      for (var i = 0; i < row.length; i++) {
-        if (!PAL[row[i]]) continue;
-        x.fillStyle = PAL[row[i]];
-        x.fillRect(i * scale, y * scale, scale, scale);
-      }
-    });
-  }
-  var SPRITES = {
-    book: ['................', '................', '.KKKKKK..KKKKKK.', '.KWWWWWKKWWWWWK.', '.KWPPPWKKWPPPWK.', '.KWWWWWKKWWWWWK.', '.KWPPWWKKWPPPWK.', '.KWWWWWKKWWWWWK.', '.KWPPPWKKWPPWWK.', '.KWWWWWKKWWWWWK.', '.KKKKKKKKKKKKKK.', '..KOOOOOOOOOOK..', '...KKKKKKKKKK...', '................', '................', '................'],
-    music: ['................', '.......KKKKKKK..', '.......KPPPPPK..', '.......KKKKKKK..', '.......K.....K..', '.......K.....K..', '.......K.....K..', '.......K.....K..', '....KKKK..KKKK..', '...KOOOK.KOOOK..', '...KOOOK.KOOOK..', '....KKK...KKK...', '................', '................', '................', '................'],
-    shop: ['................', '................', '.KKKKKKKKKKKKKK.', '.KPPWWPPWWPPWWK.', '.KPPWWPPWWPPWWK.', '.KKKKKKKKKKKKKK.', '..K..........K..', '..K.KKKK.KKK.K..', '..K.KWWK.KOK.K..', '..K.KWWK.KOK.K..', '..K.KKKK.KOK.K..', '..K......KOK.K..', 'KKKKKKKKKKKKKKKK', '................', '................', '................'],
-    person: ['................', '.....KKKKKK.....', '....KWWWWWWK....', '....KWKWWKWK....', '....KWWWWWWK....', '....KWWOOWWK....', '.....KKKKKK.....', '......KPPK......', '...KKKPPPPKKK...', '..KPPPPPPPPPPK..', '..KPPPPPPPPPPK..', '..KPPKPPPPKPPK..', '..KPPKPPPPKPPK..', 'KKKKKKKKKKKKKKKK', '................', '................'],
-    building: ['................', '...KKKKKKK......', '...KWWWWWK......', '...KWPWPWK......', '...KWWWWWKKKKKK.', '...KWPWPWKWWWWK.', '...KWWWWWKWOWOK.', '...KWPWPWKWWWWK.', '...KWWWWWKWOWOK.', '...KWPWPWKWWWWK.', '...KWWKWWKWWWWK.', '...KWWKWWKWWWWK.', 'KKKKKKKKKKKKKKKK', '................', '................', '................']
-  };
-  document.querySelectorAll('canvas[data-sprite]').forEach(function (c) {
-    var s = SPRITES[c.getAttribute('data-sprite')];
-    if (s) drawSprite(c, s, 1);
-  });
-
-  // 5×7 のドット数字
-  var GLYPH = {
-    '0': ['.###.', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
-    '2': ['.###.', '#...#', '....#', '...#.', '..#..', '.#...', '#####'],
-    '4': ['...#.', '..##.', '.#.#.', '#..#.', '#####', '...#.', '...#.'],
-    'h': ['#....', '#....', '#.##.', '##..#', '#...#', '#...#', '#...#'],
-    '□': ['######...', '#....#...', '#..######', '#..#.#..#', '#..#.#..#', '######..#', '...#....#', '...######'],
-    '¥': ['#...#', '.#.#.', '..#..', '#####', '..#..', '#####', '..#..']
-  };
-  function glyphCells(text) {
-    var cells = [], ox = 0;
-    Array.from(text).forEach(function (ch) {
-      var g = GLYPH[ch];
-      if (!g) { ox += 3; return; }
-      g.forEach(function (row, y) { for (var i = 0; i < row.length; i++) if (row[i] === '#') cells.push([ox + i, y]); });
-      ox += g[0].length + 1;
-    });
-    var h = 0;
-    Array.from(text).forEach(function (ch) { if (GLYPH[ch]) h = Math.max(h, GLYPH[ch].length); });
-    return { cells: cells, w: ox - 1, h: h };
-  }
-
-  // ---------- オープニング(セッション初回のみ) ----------
-  var loader = document.querySelector('.loader');
+  // ---------- オープニング(セッション初回のみ):クジラの動画 → 終わったら本編へ ----------
   var whale = document.querySelector('.whale');
+  var endIntro = function () {
+    root.classList.remove('is-loading', 'intro-playing');
+    window.dispatchEvent(new Event('scroll'));
+  };
   if (whale && (root.classList.contains('no-intro') || reduce)) { whale.remove(); whale = null; }
-  if (loader) {
-    if (root.classList.contains('no-intro') || reduce) {
-      loader.remove();
-      root.classList.remove('is-loading', 'intro-playing');
-    } else {
-      var startLoader = function () {
-      var lc = loader.querySelector('canvas');
-      var count = loader.querySelector('.loader-count');
-      var lx = lc.getContext('2d');
-      var cs = window.innerWidth < 700 ? 20 : 28;
-      var lw = Math.ceil(window.innerWidth / cs), lh = Math.ceil(window.innerHeight / cs);
-      lc.width = lw; lc.height = lh;
-      var order = [];
-      for (var i = 0; i < lw * lh; i++) order.push(i);
-      order.sort(function () { return Math.random() - .5; });
-      var t0 = performance.now(), DUR = 1400, done = false;
-      var finish = function () {
-        if (done) return;
-        done = true;
-        loader.classList.add('is-done');
-        setTimeout(function () {
-          root.classList.remove('is-loading', 'intro-playing');
-          loader.remove();
-          window.dispatchEvent(new Event('scroll'));
-        }, 1100);
-      };
-      var frame = function (t) {
-        var p = clamp((t - t0) / DUR, 0, 1);
-        var n = Math.floor(order.length * Math.pow(p, 1.6) * .55);
-        lx.clearRect(0, 0, lw, lh);
-        for (var j = 0; j < n; j++) {
-          var k = order[j];
-          lx.fillStyle = j % 11 === 0 ? C.orange : (j % 3 === 0 ? C.pool : '#1a1c20');
-          lx.fillRect(k % lw, Math.floor(k / lw), 1, 1);
-        }
-        if (count) count.textContent = String(Math.round(p * 100)).padStart(3, '0') + ' %';
-        if (p < 1 && !done) requestAnimationFrame(frame); else setTimeout(finish, 250);
-      };
-      requestAnimationFrame(frame);
-      loader.addEventListener('click', finish);
-      };
-
-      // ① クジラの動画 → 終わったら ② ピクセルのロード画面
-      if (whale) {
-        var wv = whale.querySelector('video');
-        var whaleDone = false;
-        var endWhale = function () {
-          if (whaleDone) return;
-          whaleDone = true;
-          whale.classList.add('is-done');
-          try { wv.pause(); } catch (e) {}
-          startLoader();
-          setTimeout(function () { whale.remove(); }, 950);
-        };
-        // 自動再生できない環境(低電力モードなど)は、最後のロゴを静止画で見せてから進む
-        var showStill = function () {
-          if (whaleDone) return;
-          whale.classList.add('is-still');
-          setTimeout(endWhale, 1600);
-        };
-        wv.addEventListener('ended', endWhale);
-        wv.addEventListener('error', showStill);
-        var pr = wv.play();
-        if (pr && pr.catch) pr.catch(showStill);
-        // 読み込みが遅すぎるときの保険
-        var guard = setTimeout(function () { if (wv.paused || wv.currentTime === 0) showStill(); }, 4000);
-        wv.addEventListener('playing', function () { clearTimeout(guard); whale.classList.add('is-playing'); });
-      } else {
-        startLoader();
-      }
-    }
+  if (!whale) {
+    if (root.classList.contains('is-loading')) endIntro();
+  } else {
+    var wv = whale.querySelector('video');
+    var whaleDone = false;
+    var endWhale = function () {
+      if (whaleDone) return;
+      whaleDone = true;
+      whale.classList.add('is-done');
+      try { wv.pause(); } catch (e) {}
+      endIntro();
+      setTimeout(function () { whale.remove(); }, 950);
+    };
+    // 自動再生できない環境(低電力モードなど)は、最後のロゴを静止画で見せてから進む
+    var showStill = function () {
+      if (whaleDone) return;
+      whale.classList.add('is-still');
+      setTimeout(endWhale, 1600);
+    };
+    wv.addEventListener('ended', endWhale);
+    wv.addEventListener('error', showStill);
+    var pr = wv.play();
+    if (pr && pr.catch) pr.catch(showStill);
+    // 読み込みが遅すぎるときの保険
+    var guard = setTimeout(function () { if (wv.paused || wv.currentTime === 0) showStill(); }, 4000);
+    wv.addEventListener('playing', function () { clearTimeout(guard); whale.classList.add('is-playing'); });
   }
 
   // ---------- なめらかスクロール(Lenis) ----------
@@ -256,172 +165,6 @@
     });
   }
 
-  // ---------- ピクセルの面(下層ページの見出し・カーソルの軌跡) ----------
-  // タッチ端末(スマホ・タブレット):背景のドットの点滅と、指に反応するマスは出さない
-  var touchDevice = window.matchMedia('(hover: none), (pointer: coarse)').matches;
-  function PixelField(canvas, opt) {
-    opt = opt || {};
-    var ctx = canvas.getContext('2d');
-    var self = this;
-    var W, H, dpr, cell, cols, rows;
-    var trail = new Map();
-    var amb = [];
-    var visible = true;
-    self.extra = null;
-    self.resize = function () {
-      dpr = Math.min(2, window.devicePixelRatio || 1);
-      W = canvas.clientWidth; H = canvas.clientHeight;
-      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-      cell = W < 700 ? (opt.cellS || 12) : (opt.cell || 16);
-      cols = Math.ceil(W / cell); rows = Math.ceil(H / cell);
-      amb = [];
-      var na = touchDevice ? 0 : Math.round(cols * rows * (opt.ambient || 0.012));
-      for (var i = 0; i < na; i++) amb.push({ x: Math.floor(Math.random() * cols), y: Math.floor(Math.random() * rows), ph: Math.random() * 6.28, sp: .4 + Math.random(), c: Math.random() < .25 ? C.orange : C.pool });
-      self.cols = cols; self.rows = rows; self.cell = cell; self.W = W; self.H = H;
-      if (opt.onResize) opt.onResize(self);
-    };
-    var host = opt.host || canvas.parentNode;
-    host.addEventListener('pointermove', function (e) {
-      if (touchDevice || e.pointerType !== 'mouse') return;
-      var r = canvas.getBoundingClientRect();
-      var cx = Math.floor((e.clientX - r.left) / cell), cy = Math.floor((e.clientY - r.top) / cell);
-      var now = performance.now();
-      for (var dx = -1; dx <= 1; dx++) for (var dy = -1; dy <= 1; dy++) {
-        if (Math.abs(dx) + Math.abs(dy) > 1) continue;
-        trail.set((cx + dx) + ',' + (cy + dy), now - (dx || dy ? 120 : 0));
-      }
-    });
-    var draw = function (t) {
-      if (!visible) return;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, W, H);
-      // 格子の点
-      // 白地では点を描かない(真っ白に見せる)。紺地など data-dot を指定したときだけ描く
-      if (opt.dot) {
-        ctx.fillStyle = opt.dot;
-        for (var y = 1; y < rows; y++) for (var x = 1; x < cols; x++) ctx.fillRect(x * cell - .5, y * cell - .5, 1, 1);
-      }
-      // ときどき点滅するマス
-      for (var i = 0; i < amb.length; i++) {
-        var a = amb[i], v = Math.sin(t / 1000 * a.sp + a.ph);
-        if (v < .55) continue;
-        ctx.globalAlpha = (v - .55) / .45;
-        ctx.fillStyle = a.c;
-        ctx.fillRect(a.x * cell, a.y * cell, cell, cell);
-      }
-      ctx.globalAlpha = 1;
-      if (self.extra) self.extra(ctx, t);
-      // カーソルの軌跡
-      trail.forEach(function (time, key) {
-        var age = (t - time) / 700;
-        if (age >= 1) { trail.delete(key); return; }
-        var p = key.split(',');
-        ctx.globalAlpha = 1 - age;
-        ctx.fillStyle = age < .25 ? C.orange : C.pool;
-        ctx.fillRect(p[0] * cell, p[1] * cell, cell, cell);
-      });
-      ctx.globalAlpha = 1;
-      requestAnimationFrame(draw);
-    };
-    self.resize();
-    window.addEventListener('resize', self.resize);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) {
-        var was = visible; visible = es[0].isIntersecting;
-        if (visible && !was) requestAnimationFrame(draw);
-      }).observe(canvas);
-    }
-    if (reduce) { visible = false; setTimeout(function () { visible = true; draw(performance.now()); visible = false; }, 50); }
-    else requestAnimationFrame(draw);
-  }
-  document.querySelectorAll('.ph-canvas').forEach(function (c) { new PixelField(c, { ambient: .01, dot: c.getAttribute('data-dot') || undefined }); });
-
-  // ---------- ヒーロー:スクロールでピクセルのホームページが組み上がる ----------
-  var hero = document.querySelector('.hero');
-  if (hero) {
-    var hc = hero.querySelector('.hero-canvas');
-    var notes = hero.querySelectorAll('.note-pin');
-    var bar = hero.querySelector('.hero-bar');
-    var build = [], anchors = {};
-    var heroP = 0;
-    var layout = function (f) {
-      var cols = f.cols, rows = f.rows, mob = f.W < 860;
-      // スマホ・タブレットでは絵を出さない(見出しと重なるため)
-      if (mob) { build = []; return; }
-      var x0 = mob ? 1 : Math.round(cols * .6), x1 = mob ? cols - 2 : cols - Math.round(cols * .05);
-      var y0 = mob ? Math.round(rows * .2) : Math.round(rows * .17), y1 = mob ? Math.round(rows * .5) : Math.round(rows * .66);
-      var grid = {};
-      var set = function (x, y, c) { if (x >= x0 && x <= x1 && y >= y0 && y <= y1) grid[x + ',' + y] = c; };
-      var rect = function (ax, ay, bx, by, c) { for (var y = ay; y <= by; y++) for (var x = ax; x <= bx; x++) set(x, y, c); };
-      var gw = x1 - x0, gh = y1 - y0;
-      rect(x0, y0, x1, y1, C.white);                         // ページの地
-      rect(x0, y0, x1, y0 + 2, C.paper2);                    // ブラウザのバー
-      set(x0 + 2, y0 + 1, C.orange); set(x0 + 4, y0 + 1, C.pool); set(x0 + 6, y0 + 1, C.ink);
-      rect(x0 + 10, y0 + 1, x1 - 6, y0 + 1, '#d3d2cc');      // URL 欄
-      var ny = y0 + 5;                                       // ナビ
-      rect(x0 + 3, ny - 1, x0 + 4, ny, C.pool); rect(x0 + 5, ny, x0 + 6, ny + 1, C.ink);
-      for (var k = 0; k < 4; k++) rect(x1 - 4 - k * 5, ny, x1 - 2 - k * 5 - 1, ny, C.ink);
-      var hy0 = y0 + 9, hy1 = hy0 + Math.max(13, Math.round(gh * .42));  // ヒーロー
-      rect(x0 + 3, hy0, x1 - 3, hy1, C.pool);
-      var tw = Math.round((gw - 6) * .62);
-      rect(x0 + 6, hy0 + 3, x0 + 6 + tw, hy0 + 4, C.ink);
-      rect(x0 + 6, hy0 + 6, x0 + 6 + Math.round(tw * .7), hy0 + 7, C.ink);
-      var by = hy0 + 10;
-      rect(x0 + 6, by, x0 + 14, by + 1, C.orange);
-      var cy0 = hy1 + 3, cy1 = Math.min(y1 - 4, cy0 + Math.max(4, Math.round(gh * .2)));  // カード 3 枚
-      var cw = Math.floor((gw - 6 - 4) / 3);
-      for (var c = 0; c < 3; c++) {
-        var cx0 = x0 + 3 + c * (cw + 2), cx1 = cx0 + cw - 1;
-        rect(cx0, cy0, cx1, cy1, C.paper2);
-        rect(cx0 + 1, cy0 + 1, cx0 + Math.round(cw * .6), cy0 + 1, C.ink);
-        rect(cx0 + 1, cy1 - 1, cx0 + 3, cy1 - 1, c === 1 ? C.orange : C.pool);
-      }
-      rect(x0, y1 - 1, x1, y1, C.ink);                       // フッター
-      for (var x = x0; x <= x1; x++) { set(x, y0, C.ink); set(x, y1, C.ink); }  // 外枠
-      for (var y = y0; y <= y1; y++) { set(x0, y, C.ink); set(x1, y, C.ink); }
-      build = Object.keys(grid).map(function (key) {
-        var p = key.split(',').map(Number);
-        return { x: p[0], y: p[1], c: grid[key], o: p[1] + Math.random() * 2.2 + (p[0] - x0) / gw * .8 };
-      }).sort(function (a, b) { return a.o - b.o; });
-      var cellPx = f.cell;
-      anchors = {
-        seo: [(x0 + 10) * cellPx, (y0 + 3) * cellPx, 0.18],
-        design: [(x1 - 3) * cellPx, (hy0 + 1) * cellPx, 0.42],
-        launch: [(x0 + 15) * cellPx, (by + 2) * cellPx, 0.62],
-        code: [(x0 + 3) * cellPx, (cy1 + 2) * cellPx, 0.82]
-      };
-      notes.forEach(function (n) {
-        var a = anchors[n.getAttribute('data-at')];
-        if (!a) return;
-        var left = a[0], top = a[1];
-        if (n.getAttribute('data-at') === 'design') left -= n.offsetWidth;
-        left = clamp(left, 8, f.W - n.offsetWidth - 8);
-        n.style.left = left + 'px'; n.style.top = top + 'px';
-      });
-    };
-    var field = new PixelField(hc, { host: hero.querySelector('.hero-stick'), ambient: .006, cell: 10, cellS: 8, onResize: layout });
-    field.extra = function (ctx) {
-      var cell = field.cell;
-      var n = Math.floor(clamp(.1 + heroP * 1.15, 0, 1) * build.length);
-      for (var i = 0; i < n; i++) { var b = build[i]; ctx.fillStyle = b.c; ctx.fillRect(b.x * cell, b.y * cell, cell, cell); }
-      // 組み上げ中の先頭はオレンジで光る
-      if (n < build.length) {
-        ctx.fillStyle = C.orange;
-        for (var j = n; j < Math.min(build.length, n + 6); j++) ctx.fillRect(build[j].x * cell, build[j].y * cell, cell, cell);
-      }
-    };
-    var heroUpdate = function () {
-      heroP = reduce ? 1 : progressOf(hero);
-      if (bar) bar.style.setProperty('--p', heroP);
-      notes.forEach(function (nn) {
-        var a = anchors[nn.getAttribute('data-at')];
-        nn.classList.toggle('on', !!a && heroP >= a[2] - .12);
-      });
-    };
-    onScroll(heroUpdate);
-    heroUpdate();
-  }
-
   // ---------- 数字:巨大な数字が 0 → 2 → 24 と回る ----------
   var nums = document.querySelector('.numbers');
   if (nums) {
@@ -440,47 +183,6 @@
       if (idx) idx.textContent = '0' + (s + 1) + ' / 03';
     });
   }
-
-  // ---------- 強み:ドット絵のビジュアル ----------
-  document.querySelectorAll('canvas[data-glyph]').forEach(function (cv) {
-    var g = glyphCells(cv.getAttribute('data-glyph'));
-    var color = cv.getAttribute('data-color') === 'pool' ? C.pool : C.ink;
-    var N = 32, sc = Math.floor((N - 4) / g.w);
-    var ox = Math.floor((N - g.w * sc) / 2), oy = Math.floor((N - g.h * sc) / 2) - (cv.hasAttribute('data-bar') ? 3 : 0);
-    var px = [];
-    g.cells.forEach(function (c) { for (var a = 0; a < sc; a++) for (var b = 0; b < sc; b++) px.push([ox + c[0] * sc + a, oy + c[1] * sc + b]); });
-    px.sort(function (a, b) { return (a[1] - b[1]) || (a[0] - b[0]); });
-    cv.width = N; cv.height = N;
-    var x = cv.getContext('2d');
-    var start = null, on = false;
-    var tick = function (t) {
-      if (!on) return;
-      if (start === null) start = t;
-      var e = (t - start) / 1000;
-      x.clearRect(0, 0, N, N);
-      // 外周のドット枠
-      x.fillStyle = color;
-      for (var i = 0; i < N; i += 2) { x.fillRect(i, 0, 1, 1); x.fillRect(i, N - 1, 1, 1); x.fillRect(0, i, 1, 1); x.fillRect(N - 1, i, 1, 1); }
-      var n = Math.min(px.length, Math.floor(e * px.length / 1.2));
-      for (var j = 0; j < n; j++) x.fillRect(px[j][0], px[j][1], 1, 1);
-      if (cv.hasAttribute('data-bar')) {
-        var bp = (e % 3) / 2.4;
-        var bw = Math.floor(clamp(bp, 0, 1) * (N - 8));
-        x.fillRect(4, N - 7, N - 8, 1); x.fillRect(4, N - 4, N - 8, 1);
-        x.fillStyle = C.orange; x.fillRect(4, N - 6, bw, 2);
-      } else {
-        // カーソル点滅
-        if (Math.floor(e * 2) % 2) { x.fillStyle = C.white; x.fillRect(ox + g.w * sc + 1, oy + g.h * sc - 2, 2, 2); }
-      }
-      requestAnimationFrame(tick);
-    };
-    if ('IntersectionObserver' in window && !reduce) {
-      new IntersectionObserver(function (es) {
-        var was = on; on = es[0].isIntersecting;
-        if (on && !was) { start = null; requestAnimationFrame(tick); }
-      }).observe(cv);
-    } else { on = true; start = -99999; tick(0); on = false; }
-  });
 
   // ---------- 制作実績:カードが弧を描いて流れる ----------
   var works = document.querySelector('.works');

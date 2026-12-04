@@ -27,21 +27,15 @@
     } catch (e) { document.documentElement.classList.add('no-intro'); }
   </script>
   <script>document.documentElement.classList.add('js');</script>
-  <script>try{var _t=JSON.parse(sessionStorage.getItem("gs:px-shift")||"null");if(_t&&Date.now()-_t.at<8000)document.documentElement.classList.add("px-enter")}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Pixelify+Sans:wght@500&family=DotGothic16&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=2026120401">
+  <link rel="stylesheet" href="site.css?v=2026120402">
 </head>
 <body id="top">
-  <!-- オープニング①:クジラの動画(セッション初回のみ)→ 終わるとピクセルのロード画面へ -->
+  <!-- オープニング:クジラの動画(セッション初回のみ) -->
   <div class="whale" aria-hidden="true">
     <video class="whale-video" src="assets/intro-whale.mp4" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback noplaybackrate" tabindex="-1"></video>
-  </div>
-  <!-- オープニング②(セッション初回のみ。クリックで飛ばせる) -->
-  <div class="loader" aria-hidden="true">
-    <canvas></canvas>
-    <div class="loader-mark"><svg viewBox="100 120 330 280" aria-hidden="true"><rect class="sq sq-a" x="120" y="140" width="180" height="180" fill="none" stroke="#f2f1ec" stroke-width="16"/><rect class="sq sq-b" x="230" y="200" width="180" height="180" fill="none" stroke="#3fc1c9" stroke-width="16"/></svg><span class="loader-count">000 %</span></div>
   </div>
 
   <header class="hd" data-on="paper">
@@ -81,22 +75,16 @@
   </header>
 
   <main>
-    <!-- ===== ヒーロー:スクロールでピクセルのホームページが組み上がる ===== -->
+    <!-- ===== ヒーロー ===== -->
     <section class="hero" data-theme="paper" aria-labelledby="hero-title">
       <div class="hero-stick">
-        <canvas class="hero-canvas" aria-hidden="true"></canvas>
-        <p class="note-pin" data-at="seo" aria-hidden="true"><span><b>01 / SEO</b><small>検索で見つかる構成</small></span></p>
-        <p class="note-pin" data-at="design" aria-hidden="true"><span><b>02 / Design</b><small>オリジナルデザイン</small></span></p>
-        <p class="note-pin" data-at="launch" aria-hidden="true"><span><b>03 / Launch</b><small>LPは最短24時間</small></span></p>
-        <p class="note-pin" data-at="code" aria-hidden="true"><span><b>04 / Code</b><small>スマホ対応・更新サポート</small></span></p>
         <div class="hero-ui">
           <div class="hero-hud mono" data-rv="fade"><span>GAKU SITE+ ®</span><span>Student web studio</span><span>最安値をめざす制作</span><span class="blink">Est. 2026</span></div>
           <div class="hero-main">
-            <h1 class="hero-title" id="hero-title" data-split><span class="px-word">検索</span>で見つかる<br>ホームページを、<br>学生の手で。</h1>
+            <h1 class="hero-title" id="hero-title" data-split><span class="hero-key">検索</span>で見つかる<br>ホームページを、<br>学生の手で。</h1>
             <div class="hero-foot" data-rv style="--d:4">
               <div>
                 <p class="lead">「ガクサイト」は、現役学生だけで運営するホームページ制作チームです。企画・デザイン・コーディングまで、最安値をめざす料金で、あなたのお店や会社の魅力をカタチにします。</p>
-                <p class="hero-meter mono"><span>Scroll to build</span><span class="hero-bar"><i></i></span></p>
               </div>
               <div class="btns">
                 <a class="btn " href="contact.html"><span class="btn-l" data-t="無料で相談する"><span>無料で相談する</span></span><span class="btn-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
@@ -133,7 +121,7 @@
     <section data-sheet class="manifesto t-ink" data-theme="ink" aria-labelledby="mf-title">
       <div class="wrap">
         <div class="head-row" style="border-top:1px solid var(--line-2);padding-top:18px"><span class="tag tag--pool">02 / Manifesto</span><span class="mono">Why we build</span></div>
-        <h2 class="display" id="mf-title" data-split data-blur><span lang="en">Pixel by pixel,<br>for the <span class="c-pool">lowest</span><br>price<span class="c-orange">.</span></span><span class="sr-only">ガクサイトの想い</span></h2>
+        <h2 class="display" id="mf-title" data-split data-blur><span lang="en"><span class="nw">Aiming</span> <span class="nw">for</span> <span class="nw">the</span> <span class="nw"><span class="c-pool">lowest</span></span><br><span class="nw">price<span class="c-orange">.</span></span></span><span class="sr-only">ガクサイトの想い</span></h2>
         <div class="mf-body">
           <p class="mono" style="color:var(--ink-2)" data-rv>About us<br>大学3年生 4名 /<br>学生発のWeb制作チーム</p>
           <div>
@@ -144,22 +132,48 @@
       </div>
     </section>
 
-    <!-- ===== 数字(固定して 0 → 2 → 24 と回る) ===== -->
-    <section class="numbers t-pool" data-theme="pool" data-clip aria-labelledby="num-title">
-      <div class="num-stick">
-        <div class="wrap num-wrap">
-          <div class="num-top"><span class="tag">03 / Numbers</span><h2 class="mono" id="num-title">最安値をめざす、数字。</h2><span class="mono num-idx">01 / 03</span></div>
-          <div class="num-stage">
-            <div class="num-big" aria-hidden="true">
-              <div class="num-reel"><div>0<small>円</small></div><div>2<small>万円〜</small></div><div><span class="pre">最短</span>24<small>時間</small></div></div>
-            </div>
-            <div class="num-side">
-              <div class="num-item on"><h3>製作費 0円<span class="mono">A</span></h3><p>初期費用も、解約費もかかりません。</p></div>
-              <div class="num-item"><h3>月額 2万円〜<span class="mono">B</span></h3><p>サーバー管理・独自ドメイン込み。追加料金はありません。</p></div>
-              <div class="num-item"><h3>最短 24時間<span class="mono">C</span></h3><p>LPなどの簡易サイトの場合。複数ページも最短1週間。</p></div>
-            </div>
+    <!-- ===== 料金 ===== -->
+    <section class="sec t-ink" data-theme="ink" data-clip aria-labelledby="price-title">
+      <div class="wrap">
+        <div class="head">
+          <div class="head-row"><span class="tag tag--pool">03 / Price</span><a class="ul-link" href="pricing.html">Price & compare →</a></div>
+          <div class="head-main">
+            <h2 class="h-ja" id="price-title" data-split>続けやすい、<br>3つのプラン。</h2>
+            <p class="lead" data-rv>最安値をめざして、月額プランは製作費も解約費も0円。サイトの規模や機能に合わせて選べます。</p>
           </div>
         </div>
+        <div class="plans">
+          <article class="plan" data-rv>
+            <div class="plan-top"><span class="mono">01 / Light</span></div>
+            <h3>ライトプラン</h3>
+            <p class="plan-for">1〜4ページの小さなサイトに</p>
+            <p class="plan-price"><span data-count="20000">20,000</span><small>円 / 月</small></p>
+            <ul><li>1〜4ページ</li><li>月5回まで修正・更新無料</li><li>サーバー管理・独自ドメイン取得</li><li>製作費・解約費 0円</li></ul>
+            <a class="btn btn--full" href="contact.html"><span class="btn-l" data-t="このプランで相談する"><span>このプランで相談する</span></span><span class="btn-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          </article>
+          <article class="plan plan--hot" data-rv style="--d:1">
+            <div class="plan-top"><span class="mono">02 / Standard</span><span class="plan-flag">Popular</span></div>
+            <h3>スタンダードプラン</h3>
+            <p class="plan-for">5ページ以上のしっかりしたサイトに</p>
+            <p class="plan-price"><span data-count="35000">35,000</span><small>円 / 月</small></p>
+            <ul><li>5ページ以上</li><li>月7回まで修正・更新無料</li><li>サーバー管理・独自ドメイン取得</li><li>製作費・解約費 0円</li></ul>
+            <a class="btn btn--full" href="contact.html"><span class="btn-l" data-t="このプランで相談する"><span>このプランで相談する</span></span><span class="btn-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          </article>
+          <article class="plan plan--dark" data-rv style="--d:2">
+            <div class="plan-top"><span class="mono">03 / Order made</span></div>
+            <h3>オーダーメイドプラン</h3>
+            <p class="plan-for">予約・決済など機能付きのサイトに</p>
+            <p class="plan-price plan-price--ja">別途ご相談</p>
+            <ul><li>予約機能・決済機能などに対応</li><li>複雑な内容のホームページ</li><li>内容に応じてお見積り</li><li>最安値で勝負します</li></ul>
+            <a class="btn btn--paper btn--full" href="contact.html"><span class="btn-l" data-t="見積もりを相談する"><span>見積もりを相談する</span></span><span class="btn-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          </article>
+        </div>
+        <div class="zero" data-rv>
+          <div><b>0<small>円</small></b><span><h3>製作費</h3><p>初期費用はかかりません</p></span></div>
+          <div><b>0<small>円</small></b><span><h3>解約費</h3><p>契約から2ヶ月を過ぎれば、解約費・違約金は一切かかりません</p></span></div>
+          <div><b>0<small>円</small></b><span><h3>追加料金</h3><p>サーバー・ドメインも月額に込み</p></span></div>
+        </div>
+        <p class="note">※ 0円の3項目は、ライト・スタンダードプラン共通です。</p>
       </div>
     </section>
 
@@ -202,62 +216,21 @@
       </div>
     </section>
 
-    <!-- ===== 強み(色の面が重なっていく) ===== -->
-    <section data-sheet class="stack" aria-labelledby="st-title">
-      <h2 class="sr-only" id="st-title">ガクサイトの強み</h2>
-      <div class="panel t-pool" data-theme="pool">
-        <div class="wrap panel-in">
-          <div>
-            <span class="tag">05 / Strength — 01</span>
-            <p class="panel-no" aria-hidden="true">01</p>
-            <h3 class="h-ja" data-split>学生の感性で、<br>目を引くデザイン。</h3>
-            <p class="lead" data-rv>「きれいだけど無難」ではなく、思わず目を引くデザインに。若い世代に刺さる感性を、そのままホームページに込めます。</p>
-            <a class="ul-link" href="about.html">About us →</a>
-          </div>
-          <div class="panel-vis"><canvas data-glyph="□" aria-label="ガクサイトのロゴの2つの四角をあらわすドット絵" role="img"></canvas><span class="badge mono">4 students / 3rd year</span></div>
-        </div>
-      </div>
-      <div class="panel t-orange" data-theme="orange">
-        <div class="wrap panel-in">
-          <div>
-            <span class="tag">05 / Strength — 02</span>
-            <p class="panel-no" aria-hidden="true">02</p>
-            <h3 class="h-ja" data-split>最安値をめざす、<br>月額制の料金。</h3>
-            <p class="lead" data-rv>学生チームだからこそ、最安値をめざしています。製作費・解約費は無料、サーバー管理と独自ドメインを含む月額20,000円からで、追加料金はかかりません。</p>
-            <a class="ul-link" href="pricing.html">Price →</a>
-          </div>
-          <div class="panel-vis"><canvas data-glyph="¥0" aria-label="初期費用0円をあらわすドット絵" role="img"></canvas></div>
-        </div>
-      </div>
-      <div class="panel t-ink" data-theme="ink">
-        <div class="wrap panel-in">
-          <div>
-            <span class="tag tag--pool">05 / Strength — 03</span>
-            <p class="panel-no" aria-hidden="true">03</p>
-            <h3 class="h-ja" data-split>LPなら、<br>最短24時間。</h3>
-            <p class="lead" data-rv>LPなどの簡易サイトは最短24時間、複数ページのサイトも最短1週間。学生ならではのフットワークで素早く形にします。</p>
-            <a class="ul-link" href="service.html">Flow →</a>
-          </div>
-          <div class="panel-vis"><canvas data-glyph="24h" data-color="pool" data-bar aria-label="最短24時間をあらわすドット絵" role="img"></canvas></div>
-        </div>
-      </div>
-    </section>
-
     <!-- ===== 対象のお客様 ===== -->
     <section class="sec" data-theme="paper" aria-labelledby="for-title">
       <div class="wrap">
         <div class="head">
-          <div class="head-row"><span class="tag tag--pool">06 / For you</span><span class="mono">Who we help</span></div>
+          <div class="head-row"><span class="tag tag--pool">05 / For you</span><span class="mono">Who we help</span></div>
           <div class="head-main">
             <h2 class="h-ja" id="for-title" data-split>こんなお客様の、<br>ホームページに。</h2>
             <p class="lead" data-rv>お店、会社、教室、個人の方まで。業種を問わず、「伝えたい」をちゃんと届くカタチにします。</p>
           </div>
         </div>
         <ul class="for">
-          <li data-rv style="--d:0"><span class="mono">01</span><canvas data-sprite="shop" aria-hidden="true"></canvas><div><h3 data-type>お店・飲食店</h3><p>メニューやお店の雰囲気を、スマホでも見やすく。</p></div></li>
-          <li data-rv style="--d:1"><span class="mono">02</span><canvas data-sprite="building" aria-hidden="true"></canvas><div><h3 data-type>会社・中小企業</h3><p>会社の信頼感が伝わるホームページを。</p></div></li>
-          <li data-rv style="--d:2"><span class="mono">03</span><canvas data-sprite="book" aria-hidden="true"></canvas><div><h3 data-type>教室・スクール</h3><p>体験や問い合わせにつながるサイトに。</p></div></li>
-          <li data-rv style="--d:3"><span class="mono">04</span><canvas data-sprite="person" aria-hidden="true"></canvas><div><h3 data-type>個人・フリーランス</h3><p>名刺代わりのサイトを、気軽な料金で。</p></div></li>
+          <li data-rv style="--d:0"><span class="mono">01</span><div><h3 data-type>お店・飲食店</h3><p>メニューやお店の雰囲気を、スマホでも見やすく。</p></div></li>
+          <li data-rv style="--d:1"><span class="mono">02</span><div><h3 data-type>会社・中小企業</h3><p>会社の信頼感が伝わるホームページを。</p></div></li>
+          <li data-rv style="--d:2"><span class="mono">03</span><div><h3 data-type>教室・スクール</h3><p>体験や問い合わせにつながるサイトに。</p></div></li>
+          <li data-rv style="--d:3"><span class="mono">04</span><div><h3 data-type>個人・フリーランス</h3><p>名刺代わりのサイトを、気軽な料金で。</p></div></li>
         </ul>
       </div>
     </section>
@@ -266,11 +239,11 @@
     <section class="sec t-white" data-theme="paper" aria-labelledby="team-title">
       <div class="wrap team">
         <div class="team-pic-wrap" data-rv>
-          <div class="team-pic team-pic--px"><canvas data-glyph="4" data-color="ink" aria-label="運営メンバー4名をあらわすドット絵" role="img"></canvas></div>
+          <div class="team-pic team-pic--px"><span class="panel-big" role="img" aria-label="運営メンバー4名">4</span></div>
           <span class="sticker">STUDENT<br>WEB<br>TEAM</span>
         </div>
         <div class="team-body">
-          <span class="tag tag--orange">07 / Team</span>
+          <span class="tag tag--orange">06 / Team</span>
           <h2 class="h-ja h-ja--m" id="team-title" data-split>大学3年生の4人が、<br>本気でつくっています。</h2>
           <p class="lead" data-rv>「ガクサイト」は、現在大学3年生の4人が中心となって走り出したチームです。独学で身につけたWeb制作のスキルや学生ならではの発想を武器に、2027年3月までに株式会社化することを目標としています。</p>
           <div class="team-stats" data-rv>
@@ -283,56 +256,11 @@
       </div>
     </section>
 
-    <!-- ===== 料金 ===== -->
-    <section class="sec t-ink" data-theme="ink" data-clip aria-labelledby="price-title">
-      <div class="wrap">
-        <div class="head">
-          <div class="head-row"><span class="tag tag--pool">08 / Price</span><a class="ul-link" href="pricing.html">Price & compare →</a></div>
-          <div class="head-main">
-            <h2 class="h-ja" id="price-title" data-split>続けやすい、<br>3つのプラン。</h2>
-            <p class="lead" data-rv>最安値をめざして、月額プランは製作費も解約費も0円。サイトの規模や機能に合わせて選べます。</p>
-          </div>
-        </div>
-        <div class="plans">
-          <article class="plan" data-rv>
-            <div class="plan-top"><span class="mono">01 / Light</span></div>
-            <h3>ライトプラン</h3>
-            <p class="plan-for">1〜4ページの小さなサイトに</p>
-            <p class="plan-price"><span data-count="20000">20,000</span><small>円 / 月</small></p>
-            <ul><li>1〜4ページ</li><li>月5回まで修正・更新無料</li><li>サーバー管理・独自ドメイン取得</li><li>製作費・解約費 0円</li></ul>
-            <a class="btn btn--full" href="contact.html"><span class="btn-l" data-t="このプランで相談する"><span>このプランで相談する</span></span><span class="btn-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-          </article>
-          <article class="plan plan--hot" data-rv style="--d:1">
-            <div class="plan-top"><span class="mono">02 / Standard</span><span class="plan-flag">Popular</span></div>
-            <h3>スタンダードプラン</h3>
-            <p class="plan-for">5ページ以上のしっかりしたサイトに</p>
-            <p class="plan-price"><span data-count="35000">35,000</span><small>円 / 月</small></p>
-            <ul><li>5ページ以上</li><li>月7回まで修正・更新無料</li><li>サーバー管理・独自ドメイン取得</li><li>製作費・解約費 0円</li></ul>
-            <a class="btn btn--full" href="contact.html"><span class="btn-l" data-t="このプランで相談する"><span>このプランで相談する</span></span><span class="btn-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-          </article>
-          <article class="plan plan--dark" data-rv style="--d:2">
-            <div class="plan-top"><span class="mono">03 / Order made</span></div>
-            <h3>オーダーメイドプラン</h3>
-            <p class="plan-for">予約・決済など機能付きのサイトに</p>
-            <p class="plan-price plan-price--ja">別途ご相談</p>
-            <ul><li>予約機能・決済機能などに対応</li><li>複雑な内容のホームページ</li><li>内容に応じてお見積り</li><li>最安値で勝負します</li></ul>
-            <a class="btn btn--paper btn--full" href="contact.html"><span class="btn-l" data-t="見積もりを相談する"><span>見積もりを相談する</span></span><span class="btn-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-          </article>
-        </div>
-        <div class="zero" data-rv>
-          <div><b>0<small>円</small></b><span><h3>製作費</h3><p>初期費用はかかりません</p></span></div>
-          <div><b>0<small>円</small></b><span><h3>解約費</h3><p>契約から2ヶ月を過ぎれば、解約費・違約金は一切かかりません</p></span></div>
-          <div><b>0<small>円</small></b><span><h3>追加料金</h3><p>サーバー・ドメインも月額に込み</p></span></div>
-        </div>
-        <p class="note">※ 0円の3項目は、ライト・スタンダードプラン共通です。</p>
-      </div>
-    </section>
-
     <!-- ===== よくある質問 ===== -->
     <section class="sec" data-theme="paper" aria-labelledby="faq-title">
       <div class="wrap faq-grid">
         <div class="faq-side">
-          <span class="tag tag--orange">09 / FAQ</span>
+          <span class="tag tag--orange">07 / FAQ</span>
           <h2 class="h-ja h-ja--m" id="faq-title" data-split>よくある質問</h2>
           <a class="ul-link" href="faq.html">すべての質問を見る →</a>
         </div>
@@ -376,7 +304,7 @@
           </div>
         </div>
       </div>
-      <div class="cta-band" aria-hidden="true"><div class="marquee-track"><span class="m-item">Free consultation</span><span class="m-sq"></span><span class="m-item px">無料相談受付中</span><span class="m-sq"></span><span class="m-item">Free consultation</span><span class="m-sq"></span><span class="m-item px">無料相談受付中</span><span class="m-sq"></span><span class="m-item">Free consultation</span><span class="m-sq"></span><span class="m-item px">無料相談受付中</span><span class="m-sq"></span><span class="m-item">Free consultation</span><span class="m-sq"></span><span class="m-item px">無料相談受付中</span><span class="m-sq"></span><span class="m-item">Free consultation</span><span class="m-sq"></span><span class="m-item px">無料相談受付中</span><span class="m-sq"></span><span class="m-item">Free consultation</span><span class="m-sq"></span><span class="m-item px">無料相談受付中</span><span class="m-sq"></span></div></div>
+      <div class="cta-band" aria-hidden="true"><div class="marquee-track"><span class="m-item">Free consultation</span><span class="m-sq"></span><span class="m-item">無料相談受付中</span><span class="m-sq"></span><span class="m-item">Free consultation</span><span class="m-sq"></span><span class="m-item">無料相談受付中</span><span class="m-sq"></span><span class="m-item">Free consultation</span><span class="m-sq"></span><span class="m-item">無料相談受付中</span><span class="m-sq"></span><span class="m-item">Free consultation</span><span class="m-sq"></span><span class="m-item">無料相談受付中</span><span class="m-sq"></span><span class="m-item">Free consultation</span><span class="m-sq"></span><span class="m-item">無料相談受付中</span><span class="m-sq"></span><span class="m-item">Free consultation</span><span class="m-sq"></span><span class="m-item">無料相談受付中</span><span class="m-sq"></span></div></div>
     </section>
   </main>
 
@@ -428,7 +356,7 @@
   <a class="btn float" href="contact.html"><span class="btn-l" data-t="無料相談受付中"><i class="dot" aria-hidden="true"></i><span>無料相談受付中</span></span><span class="btn-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
 
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="site.js?v=2026120401" defer></script>
-  <script src="fx.js?v=2026120401" defer></script>
+  <script src="site.js?v=2026120402" defer></script>
+  <script src="fx.js?v=2026120402" defer></script>
 </body>
 </html>
