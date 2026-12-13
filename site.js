@@ -31,7 +31,7 @@
   };
   if (whale && (root.classList.contains('no-intro') || reduce)) { whale.remove(); whale = null; }
   if (!whale) {
-    if (root.classList.contains('is-loading')) endIntro();
+    if (root.classList.contains('is-loading') && !document.querySelector('.tri')) endIntro();
   } else {
     var wv = whale.querySelector('video');
     var whaleDone = false;
@@ -58,11 +58,65 @@
     wv.addEventListener('playing', function () { clearTimeout(guard); whale.classList.add('is-playing'); });
   }
 
+  // ---------- オープニング(セッション初回のみ):3分割の動画を同時に再生 → スクロールで上にスライドして本編へ ----------
+  var tri = document.querySelector('.tri');
+  if (tri && (root.classList.contains('no-intro') || reduce)) { tri.remove(); tri = null; }
+  if (tri) {
+    var triVideos = Array.prototype.slice.call(tri.querySelectorAll('video'));
+    var triDone = false;
+    var endTri = function () {
+      if (triDone) return;
+      triDone = true;
+      window.scrollTo(0, 0);
+      tri.classList.add('is-done');
+      // スライドが終わるまではスクロールを止めたまま(勢いで本編が先に流れないように)
+      setTimeout(function () {
+        window.removeEventListener('wheel', onTriWheel);
+        window.removeEventListener('touchstart', onTriTouchStart);
+        window.removeEventListener('touchmove', onTriTouchMove);
+        window.removeEventListener('keydown', onTriKey);
+        triVideos.forEach(function (v) { try { v.pause(); } catch (e) {} });
+        tri.remove();
+        window.scrollTo(0, 0);
+        endIntro();
+        if (window.__lenis) { window.__lenis.scrollTo(0, { immediate: true }); window.__lenis.start(); }
+      }, 1050);
+    };
+    // 下向きのスクロール操作(ホイール / スワイプ / キー)が来たら切り替える
+    var onTriWheel = function (e) { e.preventDefault(); if (e.deltaY > 0) endTri(); };
+    var touchY = null;
+    var onTriTouchStart = function (e) { touchY = e.touches[0].clientY; };
+    var onTriTouchMove = function (e) {
+      e.preventDefault();
+      if (touchY !== null && touchY - e.touches[0].clientY > 30) endTri();
+    };
+    var onTriKey = function (e) {
+      if (['ArrowDown', 'PageDown', ' ', 'Spacebar', 'Enter'].indexOf(e.key) > -1) { e.preventDefault(); endTri(); }
+    };
+    window.addEventListener('wheel', onTriWheel, { passive: false });
+    window.addEventListener('touchstart', onTriTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTriTouchMove, { passive: false });
+    window.addEventListener('keydown', onTriKey);
+    tri.querySelector('.tri-hint').addEventListener('click', endTri);
+    // 3本そろえて同時に再生(自動再生できない環境では最初のコマのまま。スクロールすれば本編へ)
+    var startAll = function () {
+      triVideos.forEach(function (v) { try { v.currentTime = 0; } catch (e) {} var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); });
+    };
+    var ready = 0;
+    triVideos.forEach(function (v) {
+      if (v.readyState >= 3) ready++;
+      else v.addEventListener('canplay', function () { if (++ready === triVideos.length) startAll(); }, { once: true });
+    });
+    if (ready === triVideos.length) startAll();
+    setTimeout(function () { if (!triDone && triVideos.some(function (v) { return v.paused; })) startAll(); }, 3000);
+  }
+
   // ---------- なめらかスクロール(Lenis) ----------
   var lenis = null;
   if (window.Lenis && !reduce) {
     lenis = new window.Lenis({ lerp: 0.11, wheelMultiplier: 1 });
     window.__lenis = lenis;
+    if (tri && document.body.contains(tri)) lenis.stop(); // オープニング中は止めておく(endTri で再開)
     var raf = function (t) { lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
     document.querySelectorAll('a[href="#top"]').forEach(function (a) {

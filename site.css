@@ -205,9 +205,11 @@ ruby rt { font-size: .5em; letter-spacing: .12em; }
   position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background: var(--pool); color: var(--ink);
   clip-path: inset(0 0 100% 0); transition: clip-path .8s var(--ease-io);
-  display: flex; flex-direction: column; justify-content: flex-end;
+  display: flex; flex-direction: column; justify-content: flex-start;
   padding: 96px var(--gutter) 24px; overflow-y: auto;
 }
+/* 中身は下寄せ。ただし画面より長いときは上から始めて、スクロールで全部見られるようにする(ロゴに重ならない) */
+.menu > :first-child { margin-top: auto; }
 .menu-toggle:checked ~ .menu { clip-path: inset(0 0 0 0); pointer-events: auto; }
 .menu a.m-link {
   display: flex; align-items: baseline; gap: 14px; padding: 10px 0; border-top: 1px solid rgba(14,15,17,.2);
@@ -218,6 +220,12 @@ ruby rt { font-size: .5em; letter-spacing: .12em; }
 .menu .btns { margin-top: 20px; }
 .menu .btn { flex: 1 1 100%; }
 .menu .btn .btn-l { flex: 1; }
+/* 低い画面では、メニューの文字と行間を詰めて 1 画面に収める */
+@media (max-height: 640px) {
+  .menu { padding-top: 84px; }
+  .menu a.m-link { padding: 5px 0; font-size: clamp(18px, 4.2vh, 28px); }
+  .menu .btns { margin-top: 14px; }
+}
 
 @media (max-width: 1080px) { .hd-nav a .n { display: none; } }
 @media (max-width: 960px) {
@@ -241,6 +249,28 @@ html.is-loading { overflow: hidden; }
 .whale-video::-webkit-media-controls { display: none !important; }
 .whale.is-still { background: #c9d9e8 url("assets/intro-whale-end.jpg") center / cover no-repeat; }
 .whale.is-still .whale-video { display: none; }
+
+/* 3分割のオープニング:3本の動画を同時に再生。スクロールすると上にスライドして本編へ。site.js と連動 */
+.tri { position: fixed; inset: 0; z-index: 310; background: #0e0f11; transition: transform 1s cubic-bezier(.77,0,.18,1), visibility 1s; }
+.no-intro .tri { display: none; }
+.tri.is-done { transform: translateY(-100%); visibility: hidden; pointer-events: none; }
+.tri-p { position: absolute; inset: 0; }
+.tri-p video { position: absolute; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.tri-p video::-webkit-media-controls { display: none !important; }
+/* 左:左端〜中央 */
+.tri-l { clip-path: polygon(0 0, 50% 50%, 0 100%); }
+.tri-l video { left: 0; top: 0; width: 50%; }
+/* 右:右下の大きい三角 */
+.tri-r { clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.tri-r video { left: 0; top: 0; }
+/* 真ん中:上辺〜中央 */
+.tri-m { clip-path: polygon(0 0, 100% 0, 50% 50%); }
+.tri-m video { left: 0; top: 0; height: 50%; }
+.tri-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.tri-lines path { fill: none; stroke: #fff; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.tri-hint { position: absolute; left: 50%; bottom: 22px; z-index: 1; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 14px; border: 0; background: none; color: #fff; font: 500 12px/1 var(--f-mono); letter-spacing: .2em; cursor: pointer; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+.tri-hint i { font-style: normal; animation: tri-bob 1.4s ease-in-out infinite; }
+@keyframes tri-bob { 50% { transform: translateY(5px); } }
 
 /* =========================================================
    リビール(スクロールで出る)
@@ -695,7 +725,7 @@ html.is-loading { overflow: hidden; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js [data-rv], .js .split .w > span { opacity: 1; transform: none; }
   .js-lit .lit .ch { opacity: 1; }
-  .whale { display: none; }
+  .whale, .tri { display: none; }
 }
 
 /* ---------- 追加の調整 ---------- */

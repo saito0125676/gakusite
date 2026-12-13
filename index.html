@@ -16,6 +16,7 @@
     "description": "現役学生だけで運営する、最安値をめざすホームページ制作チーム。"
   }
   </script>
+  <!-- オープニング(セッション初回のみ):3分割の動画 -->
   <script>
     try {
       if (sessionStorage.getItem('introSeen')) {
@@ -30,12 +31,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Pixelify+Sans:wght@500&family=DotGothic16&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=2026120402">
+  <link rel="stylesheet" href="site.css?v=2026120903">
 </head>
 <body id="top">
-  <!-- オープニング:クジラの動画(セッション初回のみ) -->
+  <!-- オープニング:クジラの動画(セッション初回のみ)— 一時停止中
   <div class="whale" aria-hidden="true">
     <video class="whale-video" src="assets/intro-whale.mp4" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback noplaybackrate" tabindex="-1"></video>
+  </div>
+  -->
+
+  <!-- オープニング:画面を3つの三角に分けて、3本の動画を同時に再生。スクロールで上にスライドして本編へ(セッション初回のみ)
+       動画は仮でクジラ。差し替えるときは各 video の src を変える(上から 左 / 右下 / 上) -->
+  <div class="tri" aria-hidden="true">
+    <div class="tri-p tri-l"><video src="assets/intro-whale.mp4" muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1"></video></div>
+    <div class="tri-p tri-r"><video src="assets/intro-whale.mp4" muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1"></video></div>
+    <div class="tri-p tri-m"><video src="assets/intro-whale.mp4" muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1"></video></div>
+    <svg class="tri-lines" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0 L50 50 M0 100 L100 0"/></svg>
+    <button class="tri-hint" type="button" tabindex="-1">SCROLL<i>↓</i></button>
   </div>
 
   <header class="hd" data-on="paper">
@@ -333,7 +345,7 @@
   <a class="btn float" href="contact.html"><span class="btn-l" data-t="無料相談受付中"><i class="dot" aria-hidden="true"></i><span>無料相談受付中</span></span><span class="btn-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
 
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="site.js?v=2026120402" defer></script>
+  <script src="site.js?v=2026120903" defer></script>
   <script src="fx.js?v=2026120402" defer></script>
 </body>
 </html>
