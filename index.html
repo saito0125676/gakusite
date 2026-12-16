@@ -20,10 +20,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Pixelify+Sans:wght@500&family=DotGothic16&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=2026121301">
+  <link rel="stylesheet" href="site.css?v=2026121601">
 </head>
 <body id="top">
-  <header class="hd" data-on="ink">
+  <header class="hd" data-on="paper">
     <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="メニューを開く">
     <div class="hd-in">
       <a class="hd-brand" href="index.html" aria-label="ガクサイト トップへ">
@@ -60,13 +60,25 @@
   </header>
 
   <main>
-    <!-- ===== ヒーロー:画面を横に3分割して、3本の動画を並べる =====
-         動画は仮でクジラ。差し替えるときは各 video の src を変える(左 / 真ん中 / 右) -->
-    <section class="hero hero3" data-theme="ink" aria-labelledby="hero-title">
-      <h1 class="sr-only" id="hero-title">ガクサイト|検索で見つかるホームページを、学生の手で。</h1>
-      <div class="hero3-p"><video src="assets/intro-whale.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1"></video></div>
-      <div class="hero3-p"><video src="assets/intro-whale.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1"></video></div>
-      <div class="hero3-p"><video src="assets/intro-whale.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1"></video></div>
+    <!-- ===== ヒーロー ===== -->
+    <section class="hero" data-theme="paper" aria-labelledby="hero-title">
+      <div class="hero-stick">
+        <div class="hero-ui">
+          <div class="hero-hud mono" data-rv="fade"><span>GAKU SITE+ ®</span><span>Student web studio</span><span>最安値をめざす制作</span><span class="blink">Est. 2026</span></div>
+          <div class="hero-main">
+            <h1 class="hero-title" id="hero-title" data-split><span class="hero-key">検索</span>で見つかる<br>ホームページを、<br>学生の手で。</h1>
+            <div class="hero-foot" data-rv style="--d:4">
+              <div>
+                <p class="lead">「ガクサイト」は、現役学生だけで運営するホームページ制作チームです。企画・デザイン・コーディングまで、最安値をめざす料金で、あなたのお店や会社の魅力をカタチにします。</p>
+              </div>
+              <div class="btns">
+                <a class="btn " href="contact.html"><span class="btn-l" data-t="無料で相談する"><span>無料で相談する</span></span><span class="btn-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                <a class="btn btn--ghost" href="pricing.html"><span class="btn-l" data-t="料金プランを見る"><span>料金プランを見る</span></span><span class="btn-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ===== 制作実績(1サイト=1枚のカードが弧を描いて流れる) =====
@@ -306,7 +318,7 @@
   <a class="btn float" href="contact.html"><span class="btn-l" data-t="無料相談受付中"><i class="dot" aria-hidden="true"></i><span>無料相談受付中</span></span><span class="btn-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
 
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="site.js?v=2026121301" defer></script>
+  <script src="site.js?v=2026121601" defer></script>
   <script src="fx.js?v=2026120402" defer></script>
 </body>
 </html>
