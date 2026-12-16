@@ -237,42 +237,6 @@ ruby rt { font-size: .5em; letter-spacing: .12em; }
 @media (max-width: 420px) { .hd-name { display: none; } }
 
 /* =========================================================
-   オープニング(セッション初回だけ。クジラの動画)
-   ========================================================= */
-html.is-loading { overflow: hidden; }
-/* クジラの動画:終わったらフェードで抜ける */
-.whale { position: fixed; inset: 0; z-index: 310; background: #0a3d66; transition: opacity .9s var(--ease), visibility .9s; }
-.no-intro .whale { display: none; }
-.whale.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
-.whale-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; opacity: 0; transition: opacity .4s ease; }
-.whale.is-playing .whale-video { opacity: 1; }
-.whale-video::-webkit-media-controls { display: none !important; }
-.whale.is-still { background: #c9d9e8 url("assets/intro-whale-end.jpg") center / cover no-repeat; }
-.whale.is-still .whale-video { display: none; }
-
-/* 3分割のオープニング:3本の動画を同時に再生。スクロールすると上にスライドして本編へ。site.js と連動 */
-.tri { position: fixed; inset: 0; z-index: 310; background: #0e0f11; transition: transform 1s cubic-bezier(.77,0,.18,1), visibility 1s; }
-.no-intro .tri { display: none; }
-.tri.is-done { transform: translateY(-100%); visibility: hidden; pointer-events: none; }
-.tri-p { position: absolute; inset: 0; }
-.tri-p video { position: absolute; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-.tri-p video::-webkit-media-controls { display: none !important; }
-/* 左:左端〜中央 */
-.tri-l { clip-path: polygon(0 0, 50% 50%, 0 100%); }
-.tri-l video { left: 0; top: 0; width: 50%; }
-/* 右:右下の大きい三角 */
-.tri-r { clip-path: polygon(100% 0, 100% 100%, 0 100%); }
-.tri-r video { left: 0; top: 0; }
-/* 真ん中:上辺〜中央 */
-.tri-m { clip-path: polygon(0 0, 100% 0, 50% 50%); }
-.tri-m video { left: 0; top: 0; height: 50%; }
-.tri-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.tri-lines path { fill: none; stroke: #fff; stroke-width: 3; vector-effect: non-scaling-stroke; }
-.tri-hint { position: absolute; left: 50%; bottom: 22px; z-index: 1; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 14px; border: 0; background: none; color: #fff; font: 500 12px/1 var(--f-mono); letter-spacing: .2em; cursor: pointer; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
-.tri-hint i { font-style: normal; animation: tri-bob 1.4s ease-in-out infinite; }
-@keyframes tri-bob { 50% { transform: translateY(5px); } }
-
-/* =========================================================
    リビール(スクロールで出る)
    ========================================================= */
 .js [data-rv] { opacity: 0; transform: translateY(40px); transition: opacity 1.2s var(--ease), transform 1.2s var(--ease); transition-delay: calc(var(--d, 0) * 80ms); }
@@ -285,30 +249,17 @@ html.is-loading { overflow: hidden; }
 .js .split.in .w > span { transform: none; }
 
 /* =========================================================
-   トップ:ヒーロー(スクロールで固定され、ピクセルでサイトが組み上がる)
+   トップ:ヒーロー(画面を横に3分割して、3本の動画を並べる)
    ========================================================= */
-.hero { position: relative; height: 100vh; height: 100svh; }
-.hero-stick { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.hero-ui { position: absolute; inset: 0; max-width: var(--max); margin-inline: auto; padding: 90px var(--gutter) 22px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
-.hero-ui a, .hero-ui button { pointer-events: auto; }
-.hero-hud { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding-top: 12px; border-top: 1px solid var(--line-2); }
-.hero-hud span:nth-child(4) { text-align: right; }
-.hero-hud .blink::after { content: '_'; animation: blink 1s steps(2) infinite; }
-.hero-main { display: grid; gap: 24px; }
-.hero-title {
-  font-family: var(--f-ja); font-weight: 500; letter-spacing: -.05em; line-height: 1.1;
-  font-size: clamp(40px, 7vw, 116px);
-}
-.hero-title .hero-key { color: var(--pool-deep); }
-.hero-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 40px; align-items: end; padding-top: 18px; border-top: 1px solid var(--line-2); }
-.hero-foot .lead { max-width: 34em; font-size: 14px; }
-@media (max-width: 860px) {
-  .hero-hud { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero-hud span:nth-child(n+3) { display: none; }
-  .hero-hud span:nth-child(2) { text-align: right; }
-  .hero-foot { grid-template-columns: minmax(0, 1fr); }
-  .hero-foot .lead { display: none; }
-  .hero-ui { padding-top: 80px; }
+.hero3 { position: relative; height: 100vh; height: 100svh; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; background: #fff; overflow: hidden; }
+.hero3-p { position: relative; overflow: hidden; background: #0e0f11; }
+.hero3-p video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.hero3-p video::-webkit-media-controls { display: none !important; }
+/* ヘッダーの白い文字が明るい動画でも読めるよう、上端だけ薄く暗くする */
+.hero3::after { content: ""; position: absolute; inset: 0 0 auto; height: 140px; background: linear-gradient(rgba(0,0,0,.38), transparent); pointer-events: none; }
+/* スマホは上・中・下の3段に */
+@media (max-width: 767px) {
+  .hero3 { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(3, minmax(0, 1fr)); }
 }
 
 /* =========================================================
@@ -725,7 +676,6 @@ html.is-loading { overflow: hidden; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js [data-rv], .js .split .w > span { opacity: 1; transform: none; }
   .js-lit .lit .ch { opacity: 1; }
-  .whale, .tri { display: none; }
 }
 
 /* ---------- 追加の調整 ---------- */
@@ -905,12 +855,6 @@ html.is-loading { overflow: hidden; }
 .work-shot { position: relative; }
 .demo-tag { display: inline-block; margin-left: 12px; padding: 5px 9px; vertical-align: middle; border: 1px solid currentColor; font: 500 12px/1 var(--f-ja); letter-spacing: .08em; color: var(--pool-deep); }
 
-/* スマホ・タブレット:ヒーローは 1 画面分に */
-@media (max-width: 859px) {
-  .hero { height: auto; }
-  .hero-stick { position: relative; }
-  .hero-foot .lead { display: block; }
-}
 /* 白地でもカードの輪郭が見えるように */
 .plan:not(.plan--hot):not(.plan--dark) { box-shadow: inset 0 0 0 1px rgba(14,15,17,.16); }
 .form-card, .route--light { box-shadow: inset 0 0 0 1px rgba(14,15,17,.16); }
