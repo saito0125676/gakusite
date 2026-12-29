@@ -47,7 +47,15 @@
         o.fillStyle = POOL;
         o.font = pcs.fontWeight + ' ' + fs + 'px ' + pcs.fontFamily;
         o.fillText('+', x + fs * .08, base);
+        x += fs * .08 + o.measureText('+').width;
       }
+      // + の右隣の余白に、ヘッダーと同じロゴ(白とターコイズの二つの四角)を置く
+      var k = fs * .0026, lx = x + fs * .4, ty = base - fs * .72;
+      o.lineWidth = 26 * k;
+      o.strokeStyle = '#fff';
+      o.strokeRect(lx + (120 - 100) * k, ty + (140 - 120) * k, 180 * k, 180 * k);
+      o.strokeStyle = POOL;
+      o.strokeRect(lx + (230 - 100) * k, ty + (200 - 120) * k, 180 * k, 180 * k);
       var img = o.getImageData(0, 0, W, H).data;
       var old = parts;
       parts = [];

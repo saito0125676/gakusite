@@ -900,3 +900,89 @@ ruby rt { font-size: .5em; letter-spacing: .12em; }
 /* ⑧ サービス一覧の演出 */
 .svc-row.fx-svc { isolation: isolate; }
 .svc-row.fx-svc .svc-fig { position: relative; transition: transform .5s cubic-bezier(.2, .8, .2, 1); transform-style: preserve-3d; }
+
+/* =========================================================
+   圧迫感をやわらげる調整
+   ・文字を一回り小さく・細くする
+   ・ターコイズの大きな面(背景)を、やわらかい明るいグレーに変える
+   ========================================================= */
+:root { --soft: #f3f3f0; --soft-line: rgba(14, 15, 17, .12); }
+
+/* --- ターコイズの面 → 明るいグレー --- */
+.t-pool { background: var(--soft); color: var(--ink); --line: rgba(14,15,17,.14); --line-2: rgba(14,15,17,.3); --ink-2: #4d4f54; --ink-3: #8c8e93; }
+.cta .display em { color: var(--ink-2); }
+.cta-band .m-sq { background: var(--ink-3); }
+.hd[data-on="pool"] .sq-b { stroke: none; }
+.menu { background: var(--soft); }
+.plan--hot { background: var(--soft); box-shadow: inset 0 0 0 1px var(--soft-line); }
+.compare .self { background: var(--soft); }
+.mark--good { color: var(--paper); }
+.team-pic, .circle-pic { background: var(--soft); }
+.choice-group label:has(input:checked) { background: var(--soft); box-shadow: inset 0 0 0 1px var(--ink); }
+#form-message.success { background: var(--soft); box-shadow: inset 0 0 0 1px var(--ink); }
+.btn--pool { --b-bg: var(--ink); --b-fg: var(--paper); --a-bg: var(--ink); --a-fg: var(--paper); --a-hover: var(--ink-2); }
+.btn--pool:hover .btn-a { color: var(--paper); }
+.pop--shark { --c: #e4e8ea; }
+
+/* --- 文字を小さく・細く --- */
+body { line-height: 1.95; }
+.display { font-size: clamp(44px, 8vw, 128px); }
+.display--m { font-size: clamp(38px, 5.6vw, 88px); }
+.display--s { font-size: clamp(30px, 3.8vw, 56px); }
+.h-ja { font-size: clamp(24px, 3vw, 44px); font-weight: 400; }
+.h-ja--m { font-size: clamp(21px, 2.1vw, 32px); }
+.h-ja--s { font-size: clamp(18px, 1.5vw, 22px); }
+.hero-title { font-size: clamp(32px, 4.8vw, 76px); font-weight: 400; }
+.lit { font-size: clamp(18px, 1.9vw, 28px); font-weight: 400; line-height: 1.85; }
+.quote { font-size: clamp(22px, 2.6vw, 38px); font-weight: 400; }
+.svc-row h3 { font-size: clamp(20px, 1.9vw, 28px); font-weight: 400; }
+.svc-row p { font-size: 14px; }
+.for h3 { font-size: clamp(18px, 1.5vw, 22px); font-weight: 400; }
+.for li { min-height: 300px; }
+.panel-no { font-size: clamp(80px, 11vw, 180px); }
+.panel-big { font-size: min(10vw, 160px); }
+.team-stats b { font-size: clamp(34px, 3.2vw, 52px); }
+.figs b { font-size: clamp(60px, 7.5vw, 120px); }
+.plan h3 { font-size: 20px; font-weight: 400; }
+.plan-price { font-size: clamp(48px, 4.6vw, 76px); }
+.plan-price--ja { font-size: clamp(30px, 2.8vw, 44px); font-weight: 400; }
+.zero b { font-size: 44px; }
+.zero h3 { font-weight: 500; }
+.faq summary { font-size: clamp(16px, 1.4vw, 20px); font-weight: 400; }
+.cta-band .m-item { font-size: clamp(28px, 3.6vw, 60px); }
+.route h3 { font-size: clamp(19px, 1.7vw, 24px); font-weight: 400; }
+.ft-lead { font-size: clamp(18px, 1.6vw, 22px); font-weight: 400; }
+.ft-word { font-size: calc((min(100vw, var(--max)) - 2 * var(--gutter)) / 7); }
+.xsec-word .en { font-size: clamp(36px, 5.4vw, 88px); }
+.work h3 { font-size: clamp(22px, 2.1vw, 30px); }
+.works-meta h3 { font-size: clamp(20px, 2vw, 30px); }
+.ph-foot h1 { font-size: clamp(18px, 1.6vw, 22px); font-weight: 400; }
+.form-card legend { font-size: clamp(18px, 1.6vw, 22px); font-weight: 400; }
+.pop-card h3 { font-weight: 700; font-size: clamp(17px, 1.5vw, 20px); }
+.num-item h3, .flow-body h3, .hearing-bn h3 { font-weight: 500; }
+.btn { font-weight: 500; }
+.field-label { font-weight: 500; }
+
+/* --- 余白を少しゆったり --- */
+:root { --sec: clamp(88px, 10vw, 150px); }
+.plan { min-height: 0; gap: 24px; }
+.cards3 li, .for li { gap: 28px; }
+.num-big { height: min(44vh, 28vw); font-size: min(52vh, 34vw); font-weight: 200; }
+@media (max-width: 860px) { .num-big { height: min(26vh, 36vw); font-size: min(30vh, 44vw); } }
+/* 「0円」の円が 0 に重ならないようにする */
+.zero b { display: inline-flex; align-items: baseline; gap: 6px; letter-spacing: 0; }
+.zero b small { margin-left: 0; }
+
+/* 0円の3項目:パソコンでは各プランの真下に横並び、スマホでは各プランの直下に 1 つずつ */
+.plans { gap: 2px; }
+.plans > .zero { display: contents; }
+.plans > .zero > div { margin-top: 0; }
+@media (max-width: 960px) {
+  .plans { gap: 0; }
+  .plans > article:nth-of-type(1) { order: 1; }
+  .plans > .zero > div:nth-child(1) { order: 2; }
+  .plans > article:nth-of-type(2) { order: 3; margin-top: 32px; }
+  .plans > .zero > div:nth-child(2) { order: 4; margin-top: 2px; }
+  .plans > article:nth-of-type(3) { order: 5; margin-top: 32px; }
+  .plans > .zero > div:nth-child(3) { order: 6; margin-top: 2px; }
+}
