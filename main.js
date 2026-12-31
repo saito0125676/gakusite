@@ -1,8 +1,9 @@
-import{FEEL}from'./feel.js';
+import{FEEL}from'./feel.js';import{opening}from'./opening.js';
 const root=document.documentElement,$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const qs=new URLSearchParams(location.search),PV=qs.has('pv');
 // ヒーローの案: 1=いまのまま 2=文字をくぐる 3=四分割 4=ひとつだけ違う 5=トンネル 6=のぞく窓
 const V=3;
+const OPN=5,NEWH=OPN>1,T0=4.1,TS=2.41;let OP=null,opt={v:0},opened=!NEWH;root.classList.toggle('nh',NEWH);
 // 色の案: p=4つの面 world=中に入った世界 k=次のページの枠になる四角 g=くぐる四角 m=残りの2つ
 const G=['#dfe3e5','#f3f5f5','#e9ecee','#cfd5d8'],SEA={p:['#0d3a63','#11497a','#0f4370','#0b3459'],world:'#8fd3e8',g:'#ffffff',m:['#5cc9dc','#ffffff'],dark:1,q:'#5cc9dc'};
 // 映像の案: split=1本を4つに割る delay=同じ映像をずらす clips=4本別々 win=四角の中だけ shoot=これから撮る
@@ -12,7 +13,7 @@ const C={
 3:{...SEA,v:'still',mov:1,to:'white',world:'#f6f7f7'},
 4:{...SEA,v:'still',mov:1,to:'page',world:'#f6f7f7'}
 }[+(qs.get('c')||3)],WORLD_HEX=C.world;
-if(C.dark)root.classList.add('dark');root.style.setProperty('--world',C.world);if(C.q)root.style.setProperty('--q',C.q);
+if(NEWH){C.v='';C.mov=0}if(C.dark)root.classList.add('dark');root.style.setProperty('--world',C.world);if(C.q)root.style.setProperty('--q',C.q);
 root.classList.add('v'+V);const NT=!qs.has('t'),SQ=qs.has('sq');if(qs.has('nl'))root.classList.add('nologo');if(NT)root.classList.add('notext');if(C.v)root.classList.add('m-'+C.v);if(C.to)root.classList.add('to-'+C.to);
 let paint=null,WIN=null,ONE=null;const tl0={over:false};
 if(V>1){const h=$('h1'),ls=$$('.line',h);h.setAttribute('aria-label','ほかにない、ホームページを。');ls[0].textContent='ほかにない、';ls[1].textContent='ホームページを。';
@@ -109,7 +110,7 @@ const size=()=>{W=pin.clientWidth;H=pin.clientHeight;re.setSize(W,H,false);cam.a
   const cx=sp?.5:.735,cy=sp?(top+H)/2/H:.47,k=(sp?Math.min(W*.8/3.5,(H-top)*.76/2.9):Math.min(W*.4/3.4,H*.62/2.9))*u;
   P={x:(cx-.5)*W*u,y:(.5-cy)*H*u,k,c1:(sp?W*.86/3.5:Math.min(W*.42/3.4,H*.72/2.9))*u*.5};
   const F=sp?10:16;const E=sp?5:8;Object.assign(P,{T:-E,c2:F*u/.24,hx:(W/2+F+E)*u,hy:(H/2+F+E)*u,pw:W+2*E});
-  const at=(x,y)=>[(x-.5)*W*u,(.5-y)*H*u];P.u=u;
+  const at=(x,y)=>[(x-.5)*W*u,(.5-y)*H*u];P.u=u;P.w=W;P.h=H;
   if(V===2){[P.x,P.y]=at(sp?.5:.56,sp?.47:.5);P.k=(sp?W*1.02/3.5:Math.min(W*.62/3.5,H*.98/2.9))*u}
   if(V===3){const c=sp?(NT?[[.25,.27],[.75,.27],[.25,.75],[.75,.75]]:[[.25,.215],[.75,.215],[.25,.85],[.75,.85]]):[.125,.375,.625,.875].map(x=>[x,NT?.52:.36]),w=c.map(([x,y])=>at(x,y));P.k=(sp?Math.min(W*(NT?.34:.3),H*.17):Math.min(W*(NT?.17:.15),H*(NT?.42:.34)))/2.2*u;[P.x,P.y]=w[2];P.m=[w[1],w[3]];a0.p.set((w[0][0]-w[2][0])/P.k,(w[0][1]-w[2][1])/P.k,0)}
   if(V===4){const n=sp?W/3.6:H/5.2,cs=n*u;[P.x,P.y]=at(sp?.5:.7,sp?.735:.5);P.k=n*1.85/3.5*u;P.cs=cs;P.cells=[];const nx=Math.ceil(W/n)+2,ny=Math.ceil(H/n)+2;
@@ -151,7 +152,7 @@ let still='';const draw=t=>{{const go=!!tl&&tl.progress()>.0005;paint?.(go)}if(O
     K.stretch(0,0);K.position.set(p0.x*r*(1-x)*d,p0.y*r*(1-x)*d,cz-d*D);K.scale.setScalar(lerp(k*r,P.c1,ss(x,0,.55))*d*(SQ||C.v==='win'?1:Math.max(.0001,s.k)));K.quaternion.copy(q2);paper.visible=false;page.style.visibility='hidden';wall.material.opacity=(V===5||V===6?0:V===4?.26:.2)*(1-ss(g,.1,.5));
   }else{ // 枠が画面の端まで広がり、中がそのままページになる
     const c=lerp(P.c1,P.c2,y),ex=Math.max(0,lerp(1.1*P.c1,P.hx,y)/c-1.1),ey=Math.max(0,lerp(1.1*P.c1,P.hy,y)/c-1.1),done=y>.999,ix=I+ex,iy=I+ey;
-    K.stretch(ex,ey);K.position.set(0,0,0);K.scale.setScalar(c);K.quaternion.copy(idle(t,1)).slerp(ID,ss(y,0,.7));
+    K.stretch(ex,ey);K.position.set(0,0,0);K.scale.setScalar(c);K.quaternion.copy(idle(t,1)).slerp(ID,ss(y,0,.7));if(OP){OP.draw(opt.v,t,P.c1);paper.visible=false}
     paper.visible=y>0&&!done;paper.scale.set(ix*2+.06,iy*2+.06,1);paper.material.color.copy(AQUA).lerp(PAPER,ss(y,0,.12));if(done)sc.background=PAPER;
     // 文字のページを、枠の内側にぴったり重ねる
     K.updateMatrixWorld();cam.updateMatrixWorld();const c0=px(-ix,iy),c3=px(ix,iy),c4=px(-ix,-iy),w1=Math.hypot(c3[0]-c0[0],c3[1]-c0[1]),h1=Math.hypot(c4[0]-c0[0],c4[1]-c0[1]),z=w1/P.pw,a=(c3[0]-c0[0])/P.pw,b=(c3[1]-c0[1])/P.pw;
@@ -166,9 +167,9 @@ const works=$('.works');gsap.ticker.add(()=>{const wt=works.getBoundingClientRec
 let seen=true;new IntersectionObserver(a=>seen=a[0].isIntersecting).observe($('.stage'));gsap.ticker.add(t=>{if(seen&&P)draw(t);BZ?.tick()});window.__tl=()=>tl;
 
 // ---------- スクロール ----------
-let tl;const build=()=>{tl?.scrollTrigger?.kill();tl?.kill();gsap.set('.hd,.ch,.lead,.pn',{clearProps:'transform,opacity,visibility,clipPath'});Object.assign(s,{k:0,go:0,fill:0,o:0,x:0,y:0,p:0});size();
+let tl,DR=null;const build=()=>{tl?.scrollTrigger?.kill();DR?.scrollTrigger?.kill();DR?.kill();tl?.kill();gsap.set('.hd,.ch,.lead,.pn',{clearProps:'transform,opacity,visibility,clipPath'});Object.assign(s,{k:0,go:0,fill:0,o:0,x:0,y:0,p:0});size();
   const l1=[],l2=[];$$('h1').forEach(h=>$$('.line',h).forEach((l,j)=>$$('.ch',l).forEach((c,n)=>((j?l2:l1)[n]??=[]).push(c))));
-  tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'.stage',start:'top top',end:'bottom bottom',scrub:FEEL.scrub,onUpdate(){}},onUpdate:()=>{if(C.to==='page'){hd.classList.toggle('paged',tl.time()>1);return}hd.classList.toggle('on-aqua',!C.to&&s.fill>.9&&s.y<.5);hd.classList.toggle('paged',C.to==='sea'?s.y>.4:s.fill>.5);}});
+  tl=gsap.timeline({...(NEWH?{paused:true}:{scrollTrigger:{trigger:'.stage',start:'top top',end:'bottom bottom',scrub:FEEL.scrub}}),defaults:{ease:'none'},onUpdate:()=>{if(C.to==='page'){hd.classList.toggle('paged',tl.time()>1);return}hd.classList.toggle('on-aqua',!C.to&&s.fill>.9&&s.y<.5);hd.classList.toggle('paged',C.to==='sea'?s.y>.4:s.fill>.5);}});
   l1.forEach((c,n)=>tl.to(c,{[V===8?'xPercent':'yPercent']:V===8?135:-125,duration:.9,ease:'power2.in'},n*.055));l2.forEach((c,n)=>tl.to(c,{[V===8?'xPercent':'yPercent']:V===8?135:-125,duration:.9,ease:'power2.in'},.18+n*.055));
   if(!SQ)tl.to(s,{k:1,duration:1,ease:'power3.out'},1.05);
   if(V===3)tl.to(s,{p:1,duration:1.2,ease:'power2.in'},.1).to('.pn',{yPercent:j=>(j%2?-101:101)*(small.matches?2:1),duration:C.crack?.95:1.2,ease:'power2.in',stagger:C.crack?.1:0},C.crack?.3:.1);
@@ -180,10 +181,17 @@ let tl;const build=()=>{tl?.scrollTrigger?.kill();tl?.kill();gsap.set('.hd,.ch,.
     .to(s,{o:V===3?0:.44,duration:.45,ease:'power2.out'},0).to(s,{x:1,duration:.95,ease:'power2.inOut'},.3).to(s,{o:0,duration:.5,ease:'power2.inOut'},.95)
     .to(s,{y:1,duration:1.5,ease:'power1.inOut'},2.35)
     .to(hd,{autoAlpha:1,duration:.25},3.8).to({},{duration:.55});BZ?.add(tl);
+  if(NEWH){const e=tl.duration();window.__next=(tl.labels.s1-.05-T0)/(e-T0);DR=gsap.fromTo(tl,{time:T0},{time:e,duration:1,ease:'none',immediateRender:false,scrollTrigger:{trigger:'.stage',start:'top top',end:'bottom bottom',scrub:FEEL.scrub}});if(opened){DR.progress(DR.scrollTrigger.progress);tl.time(T0+(e-T0)*DR.scrollTrigger.progress)}else tl.time(TS);return}
   tl.progress(tl.scrollTrigger.progress)};
 
-await document.fonts.ready;lenis.scrollTo(0,{immediate:true,force:true});scrollTo(0,0);build();if(PV){i.v=1}else lenis.stop();
-if(!PV)gsap.timeline({defaults:{ease:'main'},onComplete:()=>root.classList.contains('mo')||lenis.start()})
+// オープニング。触ったら早送り。ほかのページから戻ったときと、途中の場所へ来たときは出さない
+function open(){const skip=matchMedia('(prefers-reduced-motion:reduce)').matches||location.hash==='#works'||['hp'].includes(qs.get('at'))||(document.referrer.startsWith(location.origin)&&!/_phone|_tan/.test(document.referrer));
+  const fin=()=>{opened=true;OP?.done();OP=null;tl.time(T0);root.classList.add('opd');root.classList.contains('mo')||lenis.start()};if(skip){fin();return}
+  lenis.stop();OP=opening(19,{T,sc,K,geo,mat,ink,openable,idle,get:()=>P});const g=gsap.timeline({onComplete:()=>{opened=true;root.classList.add('opd');root.classList.contains('mo')||lenis.start()}});
+  g.to(opt,{v:OP.dur,duration:OP.dur,ease:'none'},.15).add(()=>{OP?.done();OP=null}).to({p:0},{p:1,duration:1.45,ease:'power2.inOut',onUpdate(){const p=this.targets()[0].p;tl.time(TS+(T0-TS)*p)}});window.__op=g;if(qs.has('hold'))g.pause();
+  const fast=()=>g.timeScale(3.5);['wheel','touchmove','keydown','pointerdown'].forEach(n=>addEventListener(n,fast,{once:true,passive:true}))}
+await document.fonts.ready;lenis.scrollTo(0,{immediate:true,force:true});scrollTo(0,0);build();if(PV||NEWH){i.v=1}else lenis.stop();if(NEWH){root.classList.add('blt');open()}
+if(!PV&&!NEWH)gsap.timeline({defaults:{ease:'main'},onComplete:()=>root.classList.contains('mo')||lenis.start()})
   .to(i,{v:1,duration:2,ease:'expo.out'},.05)
   .fromTo('h1 .ch',{[V===8?'xPercent':'yPercent']:V===8?-135:115},{[V===8?'xPercent':'yPercent']:0,duration:1.05,stagger:j=>(j%14)*.035},.2)
   .fromTo('.lead>*',{y:28,autoAlpha:0},{y:0,autoAlpha:1,duration:.9,stagger:.1,ease:'power3.out'},.7)
@@ -191,8 +199,8 @@ if(!PV)gsap.timeline({defaults:{ease:'main'},onComplete:()=>root.classList.conta
 $$('.im').forEach(e=>gsap.from(e,{clipPath:'inset(100% 0% 0% 0%)',duration:1.3,ease:'main',scrollTrigger:{trigger:e.parentNode,start:'top 82%'}}));
 
 let w=0,h=0,to;new ResizeObserver(()=>{const x=pin.clientWidth,y=pin.clientHeight;if(!w){w=x;h=y;return}if(x===w&&Math.abs(y-h)<120)return;w=x;h=y;clearTimeout(to);to=setTimeout(()=>{build();ScrollTrigger.refresh()},150)}).observe(pin);
-window.__go=p=>{const r=tl.scrollTrigger;lenis.scrollTo(r.start+(r.end-r.start)*p,{immediate:true,force:true})};window.__ready=1;window.__from=(tl.labels.s0-.1)/tl.duration();
-window.__seek=p=>{lenis.stop();const r=tl.scrollTrigger;scrollTo(0,r.start+(r.end-r.start)*p);ScrollTrigger.update();r.getTween()?.progress(1);tl.progress(p)};
+window.__go=p=>{const r=(DR||tl).scrollTrigger;lenis.scrollTo(r.start+(r.end-r.start)*p,{immediate:true,force:true})};window.__ready=1;window.__from=(tl.labels.s0-.1)/tl.duration();
+window.__seek=p=>{lenis.stop();const r=(DR||tl).scrollTrigger;scrollTo(0,r.start+(r.end-r.start)*p);ScrollTrigger.update();r.getTween()?.progress(1);DR?tl.time(T0+(tl.duration()-T0)*p):tl.progress(p)};
 }
 
 // ほかのページから「実績」へ来たとき。高さが決まるまで何度か合わせ、触ったらやめる

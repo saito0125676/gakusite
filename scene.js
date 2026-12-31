@@ -86,5 +86,5 @@ export function setup({$,$$,small,lenis,PV}){
         flips.push(t+D*(L[n].lite&&!wipe?.7:.76));
         const e=t+D*1.08;tl.to({},{duration:.8},e);if(X[n]?.length)tl.to(X[n],{y:j=>-(18+j*16),duration:.8},e+.15)}
       tl.addLabel('s3','-=.4');MO?.size(W,H,tl.labels);
-      const st=$('.stage'),h=(100+FEEL.vh*tl.duration())+'vh';if(st.style.height!==h){st.style.height=h;ScrollTrigger.refresh()}}
+      const st=$('.stage'),h=(100+FEEL.vh*(tl.duration()-(root.classList.contains('nh')?4.1:0)))+'vh';if(st.style.height!==h){st.style.height=h;ScrollTrigger.refresh()}}
   }}

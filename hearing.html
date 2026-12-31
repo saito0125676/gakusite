@@ -1,293 +1,131 @@
 <!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ヒアリングシート | ガクサイト</title>
-  <meta name="description" content="ガクサイトのヒアリングシート。ご希望のイメージやサイトの目的を事前にお聞かせください。">
-  <meta name="theme-color" content="#ffffff">
-  <script>document.documentElement.classList.add('js');</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Pixelify+Sans:wght@500&family=DotGothic16&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=2026122901">
-</head>
-<body id="top">
-  <header class="hd" data-on="paper">
-    <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="メニューを開く">
-    <div class="hd-in">
-      <a class="hd-brand" href="index.html" aria-label="ガクサイト トップへ">
-        <svg viewBox="100 120 330 280" aria-hidden="true"><rect class="sq sq-a" x="120" y="140" width="180" height="180" fill="none" stroke="currentColor" stroke-width="18"/><rect class="sq sq-b" x="230" y="200" width="180" height="180" fill="none" stroke="#3fc1c9" stroke-width="18"/></svg>
-        <span class="hd-name"><span>GAKU SITE+</span><span>ガクサイト</span></span>
-      </a>
-      <nav class="hd-nav" aria-label="グローバルナビ">
-        <a href="index.html"><span class="n">01</span>ホーム</a>
-        <a href="about.html"><span class="n">02</span>私たちについて</a>
-        <a href="service.html"><span class="n">03</span>サービス</a>
-        <a href="pricing.html"><span class="n">04</span>料金</a>
-        <a href="works.html"><span class="n">05</span>実績</a>
-        <a href="faq.html"><span class="n">06</span>よくある質問</a>
-        <a href="contact.html"><span class="n">07</span>お問い合わせ</a>
-      </nav>
-      <div class="hd-right">
-        <a class="btn hd-cta" href="contact.html"><span class="btn-l" data-t="無料で相談する"><span>無料で相談する</span></span><span class="btn-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-        <label for="menu-toggle" class="menu-btn"><i aria-hidden="true"></i>MENU</label>
-      </div>
-    </div>
-    <nav class="menu" aria-label="メニュー">
-      <a class="m-link" href="index.html"><span class="n">01</span>ホーム</a>
-      <a class="m-link" href="about.html"><span class="n">02</span>私たちについて</a>
-      <a class="m-link" href="service.html"><span class="n">03</span>サービス</a>
-      <a class="m-link" href="pricing.html"><span class="n">04</span>料金</a>
-      <a class="m-link" href="works.html"><span class="n">05</span>実績</a>
-      <a class="m-link" href="faq.html"><span class="n">06</span>よくある質問</a>
-      <a class="m-link" href="contact.html"><span class="n">07</span>お問い合わせ</a>
-      <div class="btns">
-        <a class="btn " href="contact.html"><span class="btn-l" data-t="無料で相談する"><span>無料で相談する</span></span><span class="btn-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-        <a class="btn btn--line" href="https://lin.ee/yzBPLJO" target="_blank" rel="noopener noreferrer"><span class="btn-l" data-t="LINEで相談する"><span>LINEで相談する</span></span><span class="btn-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-      </div>
-    </nav>
-  </header>
-
-  <main>
-    <section class="ph" data-theme="paper" aria-labelledby="page-title">
-      <div class="wrap">
-        <ol class="crumb mono"><li><a href="index.html">Home</a></li><li><a href="contact.html">Contact</a></li><li aria-current="page">Hearing sheet</li></ol>
-        <p class="display" aria-hidden="true" data-split lang="en">Hearing<em class="c-orange">.</em></p>
-        <div class="ph-foot" data-rv>
-          <h1 id="page-title">ヒアリングシート</h1>
-          <p class="lead">お客様のご希望を丁寧にお伺いし、想いの伝わるホームページ制作に役立てます。ご記入いただける範囲で構いませんので、よろしくお願いいたします。</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec sec--top0" data-theme="paper" aria-label="ヒアリングシートの入力フォーム">
-      <div class="wrap">
-        <div class="form-wrap">
-          <div id="form-message" role="status" aria-live="polite"></div>
-
-          <form id="hearingForm" class="form-card" action="https://formspree.io/f/xojgwjzn" method="POST">
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><title>ヒアリングシート | ガクサイト</title><meta name="description" content="ホームページ制作のご希望をお伺いするヒアリングシートです。ご記入いただける範囲で構いません。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pg.css"><link rel="stylesheet" href="nav.css"><link rel="stylesheet" href="lt.css"><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="ink.css"><link rel="stylesheet" href="form.css"></head>
+<body class="pg n2 lt m7 hr"><header class="hd"><a class="logo" href="index.html"><svg viewBox="100 122 330 276" aria-hidden="true"><rect x="120" y="140" width="180" height="180" transform="rotate(-4 210 230)"/><rect x="230" y="200" width="180" height="180" transform="rotate(3 320 290)" class="q2"/></svg><b>ガクサイト</b></a><nav class="nav" aria-label="メインメニュー"><a href="works.html">実績</a><a href="tsukuru.html">HP制作</a><a href="index.html">AI広告・SNS運用</a><a href="about.html">私たち</a></nav><a class="tel" href="https://lin.ee/yzBPLJO" target="_blank" rel="noopener">無料で相談する</a></header>
+<main id="top"><div class="he"><div class="wr"><p class="cr"><a href="index.html">トップ</a>　／　ヒアリングシート</p><h1><wbr>ヒアリング<wbr>シート</h1><p class="ld">お客様のご希望を丁寧にお伺いし、想いの伝わるホームページ制作に役立てます。ご記入いただける範囲で構いませんので、よろしくお願いいたします。</p></div></div><section class="se fmz" id="form"><div class="wr"><div id="form-message" role="status" aria-live="polite" tabindex="-1"></div><form id="hearingForm" class="fm" action="https://formspree.io/f/xojgwjzn" method="POST">
 
             <!-- honeypot: bots fill this, humans don't see it -->
-            <div class="hp-field">
+            <div class="fmh" aria-hidden="true">
               <label for="website">Website</label>
               <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
             </div>
 
             <fieldset>
-              <legend><span class="num" aria-hidden="true">01</span>お客様情報</legend>
+              <legend><i aria-hidden="true">1</i><span>お客様情報</span></legend><div class="fmb">
 
-              <label class="field-label" for="company">会社名・店舗名<span class="required">必須</span></label>
+              <label class="fml" for="company">会社名・店舗名<em>必須</em></label>
               <input type="text" id="company" name="company" autocomplete="organization" required>
 
-              <label class="field-label" for="contact_name">ご担当者名<span class="required">必須</span></label>
+              <label class="fml" for="contact_name">ご担当者名<em>必須</em></label>
               <input type="text" id="contact_name" name="contact_name" autocomplete="name" required>
 
-              <label class="field-label" for="phone">ご連絡先(電話)</label>
+              <label class="fml" for="phone">ご連絡先(電話)</label>
               <input type="tel" id="phone" name="phone" autocomplete="tel">
 
-              <label class="field-label" for="email">ご連絡先(メール)<span class="required">必須</span></label>
+              <label class="fml" for="email">ご連絡先(メール)<em>必須</em></label>
               <input type="email" id="email" name="email" autocomplete="email" required>
 
-              <label class="field-label" for="industry">業種</label>
+              <label class="fml" for="industry">業種</label>
               <input type="text" id="industry" name="industry">
-            </fieldset>
+            </div></fieldset>
 
             <fieldset>
-              <legend><span class="num" aria-hidden="true">02</span>ホームページを作る目的</legend>
-            <div class="choice-group">
-              <label><input type="checkbox" name="purpose[]" value="集客"> 新規のお客様を増やしたい(集客)</label>
-              <label><input type="checkbox" name="purpose[]" value="ブランディング"> 会社・お店の信頼感を高めたい(ブランディング)</label>
-              <label><input type="checkbox" name="purpose[]" value="予約・問い合わせ増加"> 予約・問い合わせを増やしたい</label>
-              <label><input type="checkbox" name="purpose[]" value="採用"> 採用活動に活用したい</label>
-              <label><input type="checkbox" name="purpose[]" value="リニューアル"> 既存のサイトが古いので刷新したい</label>
+              <legend><i aria-hidden="true">2</i><span>ホームページを作る目的</span></legend><div class="fmb">
+            <div class="fmc">
+              <label><input type="checkbox" name="purpose[]" value="集客"><span>新規のお客様を増やしたい(集客)</span></label>
+              <label><input type="checkbox" name="purpose[]" value="ブランディング"><span>会社・お店の信頼感を高めたい(ブランディング)</span></label>
+              <label><input type="checkbox" name="purpose[]" value="予約・問い合わせ増加"><span>予約・問い合わせを増やしたい</span></label>
+              <label><input type="checkbox" name="purpose[]" value="採用"><span>採用活動に活用したい</span></label>
+              <label><input type="checkbox" name="purpose[]" value="リニューアル"><span>既存のサイトが古いので刷新したい</span></label>
             </div>
-              <label class="field-label" for="purpose_other">その他</label>
+              <label class="fml" for="purpose_other">その他</label>
               <input type="text" id="purpose_other" name="purpose_other">
-            </fieldset>
+            </div></fieldset>
 
             <fieldset>
-              <legend><span class="num" aria-hidden="true">03</span>掲載したいページ</legend>
-            <div class="choice-group">
-              <label><input type="checkbox" name="pages[]" value="トップページ"> トップページ</label>
-              <label><input type="checkbox" name="pages[]" value="会社概要"> 会社概要・お店紹介</label>
-              <label><input type="checkbox" name="pages[]" value="サービス紹介"> サービス・商品紹介</label>
-              <label><input type="checkbox" name="pages[]" value="料金"> 料金・プラン</label>
-              <label><input type="checkbox" name="pages[]" value="実績"> 実績・お客様の声</label>
-              <label><input type="checkbox" name="pages[]" value="FAQ"> よくある質問(FAQ)</label>
-              <label><input type="checkbox" name="pages[]" value="お問い合わせ"> お問い合わせ・アクセス</label>
+              <legend><i aria-hidden="true">3</i><span>掲載したいページ</span></legend><div class="fmb">
+            <div class="fmc">
+              <label><input type="checkbox" name="pages[]" value="トップページ"><span>トップページ</span></label>
+              <label><input type="checkbox" name="pages[]" value="会社概要"><span>会社概要・お店紹介</span></label>
+              <label><input type="checkbox" name="pages[]" value="サービス紹介"><span>サービス・商品紹介</span></label>
+              <label><input type="checkbox" name="pages[]" value="料金"><span>料金・プラン</span></label>
+              <label><input type="checkbox" name="pages[]" value="実績"><span>実績・お客様の声</span></label>
+              <label><input type="checkbox" name="pages[]" value="FAQ"><span>よくある質問(FAQ)</span></label>
+              <label><input type="checkbox" name="pages[]" value="お問い合わせ"><span>お問い合わせ・アクセス</span></label>
             </div>
-              <label class="field-label" for="pages_other">その他</label>
+              <label class="fml" for="pages_other">その他</label>
               <input type="text" id="pages_other" name="pages_other">
-            </fieldset>
+            </div></fieldset>
 
             <fieldset>
-              <legend><span class="num" aria-hidden="true">04</span>文章・写真などの素材</legend>
+              <legend><i aria-hidden="true">4</i><span>文章・写真などの素材</span></legend><div class="fmb">
 
-              <p class="field-label" id="text_prep_label">文章(コピー)のご用意</p>
+              <p class="fml" id="text_prep_label">文章(コピー)のご用意</p>
               <div role="radiogroup" aria-labelledby="text_prep_label">
-            <div class="choice-group">
-              <label><input type="radio" name="text_prep" value="ご自身で用意する"> ご自身で用意する</label>
-              <label><input type="radio" name="text_prep" value="仮の文章を作成してほしい"> どちらでもいいので仮の文章を作成してほしい</label>
-              <label><input type="radio" name="text_prep" value="相談しながら決めたい"> 相談しながら決めたい</label>
+            <div class="fmc">
+              <label><input type="radio" name="text_prep" value="ご自身で用意する"><span>ご自身で用意する</span></label>
+              <label><input type="radio" name="text_prep" value="仮の文章を作成してほしい"><span>どちらでもいいので仮の文章を作成してほしい</span></label>
+              <label><input type="radio" name="text_prep" value="相談しながら決めたい"><span>相談しながら決めたい</span></label>
             </div>
               </div>
 
-              <p class="field-label" id="photo_prep_label">写真・画像のご用意</p>
+              <p class="fml" id="photo_prep_label">写真・画像のご用意</p>
               <div role="radiogroup" aria-labelledby="photo_prep_label">
-            <div class="choice-group">
-              <label><input type="radio" name="photo_prep" value="ご自身で用意する"> ご自身で用意する</label>
-              <label><input type="radio" name="photo_prep" value="フリー素材で用意してほしい"> フリー素材などで用意してほしい</label>
-              <label><input type="radio" name="photo_prep" value="撮影から相談したい"> 撮影から相談したい</label>
+            <div class="fmc">
+              <label><input type="radio" name="photo_prep" value="ご自身で用意する"><span>ご自身で用意する</span></label>
+              <label><input type="radio" name="photo_prep" value="フリー素材で用意してほしい"><span>フリー素材などで用意してほしい</span></label>
+              <label><input type="radio" name="photo_prep" value="撮影から相談したい"><span>撮影から相談したい</span></label>
             </div>
               </div>
-            </fieldset>
+            </div></fieldset>
 
             <fieldset>
-              <legend><span class="num" aria-hidden="true">05</span>デザインのご希望</legend>
-              <p class="field-label">会社・お店にどんな印象を持ってほしいですか?</p>
-            <div class="choice-group">
-              <label><input type="checkbox" name="impression[]" value="信頼感・誠実さ"> 信頼感・誠実さ</label>
-              <label><input type="checkbox" name="impression[]" value="先進的・革新的"> 先進的・革新的</label>
-              <label><input type="checkbox" name="impression[]" value="親しみやすさ・温かみ"> 親しみやすさ・温かみ</label>
-              <label><input type="checkbox" name="impression[]" value="高級感・洗練さ"> 高級感・洗練さ</label>
+              <legend><i aria-hidden="true">5</i><span>デザインのご希望</span></legend><div class="fmb">
+              <p class="fml">会社・お店にどんな印象を持ってほしいですか?</p>
+            <div class="fmc">
+              <label><input type="checkbox" name="impression[]" value="信頼感・誠実さ"><span>信頼感・誠実さ</span></label>
+              <label><input type="checkbox" name="impression[]" value="先進的・革新的"><span>先進的・革新的</span></label>
+              <label><input type="checkbox" name="impression[]" value="親しみやすさ・温かみ"><span>親しみやすさ・温かみ</span></label>
+              <label><input type="checkbox" name="impression[]" value="高級感・洗練さ"><span>高級感・洗練さ</span></label>
             </div>
 
-              <label class="field-label" for="design_note">お好みの色味やイメージ・参考サイトなどあればご記入ください</label>
+              <label class="fml" for="design_note">お好みの色味やイメージ・参考サイトなどあればご記入ください</label>
               <textarea id="design_note" name="design_note"></textarea>
-            </fieldset>
+            </div></fieldset>
 
             <fieldset>
-              <legend><span class="num" aria-hidden="true">06</span>ドメイン・サーバー</legend>
+              <legend><i aria-hidden="true">6</i><span>ドメイン・サーバー</span></legend><div class="fmb">
               <div role="radiogroup" aria-label="ドメインの状況">
-            <div class="choice-group">
-              <label><input type="radio" name="domain_status" value="取得済み"> すでに取得済みのドメインがある</label>
-              <label><input type="radio" name="domain_status" value="新規取得希望"> 新しく取得してほしい</label>
+            <div class="fmc">
+              <label><input type="radio" name="domain_status" value="取得済み"><span>すでに取得済みのドメインがある</span></label>
+              <label><input type="radio" name="domain_status" value="新規取得希望"><span>新しく取得してほしい</span></label>
             </div>
               </div>
-              <label class="field-label" for="domain_name">ドメイン名 / ご希望名(あれば)</label>
+              <label class="fml" for="domain_name">ドメイン名 / ご希望名(あれば)</label>
               <input type="text" id="domain_name" name="domain_name">
 
-              <p class="field-label">サーバー</p>
-            <div class="choice-group">
-              <label><input type="checkbox" name="server[]" value="サーバーが分からない"> サーバーが分からない・お任せしたい</label>
-              <label><input type="checkbox" name="server[]" value="サーバー契約済み"> サーバーはすでに契約している</label>
+              <p class="fml">サーバー</p>
+            <div class="fmc">
+              <label><input type="checkbox" name="server[]" value="サーバーが分からない"><span>サーバーが分からない・お任せしたい</span></label>
+              <label><input type="checkbox" name="server[]" value="サーバー契約済み"><span>サーバーはすでに契約している</span></label>
             </div>
-            </fieldset>
+            </div></fieldset>
 
             <fieldset>
-              <legend><span class="num" aria-hidden="true">07</span>スケジュール</legend>
-              <label class="field-label" for="deadline">ご希望の公開時期</label>
-              <input type="text" id="deadline" name="deadline" placeholder="例:2026年9月頃">
-            </fieldset>
+              <legend><i aria-hidden="true">7</i><span>スケジュール</span></legend><div class="fmb">
+              <label class="fml" for="deadline">ご希望の公開時期</label>
+              <input type="text" id="deadline" name="deadline" placeholder="例:2027年4月頃">
+            </div></fieldset>
 
             <fieldset>
-              <legend><span class="num" aria-hidden="true">08</span>その他・ご要望</legend>
-              <label class="sr-only" for="other_notes">その他・ご要望</label>
+              <legend><i aria-hidden="true">8</i><span>その他・ご要望</span></legend><div class="fmb">
+              <label class="vh" for="other_notes">その他・ご要望</label>
               <textarea id="other_notes" name="other_notes" rows="4"></textarea>
-            </fieldset>
+            </div></fieldset>
 
-            <button type="submit" class="btn btn--primary submit-btn">この内容で送信する</button>
-            <p class="privacy-note">ご入力いただいた情報は、お見積もり・ご提案のみに使用いたします。</p>
-          </form>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="ft t-ink" data-theme="ink">
-    <div class="wrap">
-      <div class="ft-grid">
-        <div>
-          <p class="mono">GAKU SITE+ — ガクサイト</p>
-          <p class="ft-lead">学生チームによるホームページ制作。最安値をめざして、企画からコーディングまで。</p>
-        </div>
-        <div>
-          <p class="mono">Sitemap</p>
-          <nav class="ft-nav" aria-label="フッターナビ">
-            <a href="index.html">ホーム</a>
-            <a href="about.html">私たちについて</a>
-            <a href="service.html">サービス</a>
-            <a href="pricing.html">料金</a>
-            <a href="works.html">実績</a>
-          </nav>
-        </div>
-        <div>
-          <p class="mono">Support</p>
-          <nav class="ft-nav" aria-label="サポート">
-            <a href="faq.html">よくある質問</a>
-            <a href="contact.html">お問い合わせ</a>
-            <a href="hearing.html">ヒアリングシート</a>
-          </nav>
-        </div>
-        <div>
-          <p class="mono">Contact</p>
-          <p class="ft-mail"><a href="mailto:gakusite.f4@gmail.com">gakusite.f4@gmail.com</a></p>
-          <div class="ft-social">
-            <a href="https://lin.ee/yzBPLJO" target="_blank" rel="noopener noreferrer" aria-label="公式LINEを開く">
-              <svg viewBox="0 0 24 24" width="21" height="21" fill="white" aria-hidden="true">
-                <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"></path>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-      <p class="ft-word" aria-hidden="true">GAKU SITE<span class="plus">+</span></p>
-      <div class="ft-bottom mono">
-        <span>&copy; 2026 ガクサイト</span>
-        <span>Built pixel by pixel</span>
-        <a href="#top">Back to top ↑</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="site.js?v=2026120402" defer></script>
-  <script src="fx.js?v=2026120602" defer></script>
-
-  <script>
-    document.getElementById('hearingForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-
-      const form = e.target;
-      const messageBox = document.getElementById('form-message');
-      const submitBtn = form.querySelector('.submit-btn');
-
-      // honeypot check
-      if (form.website.value !== '') {
-        return; // silently drop bot submissions
-      }
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = '送信中...';
-
-      const formData = new FormData(form);
-
-      fetch(form.action, {
-        method: 'POST',
-        body: formData,
-        headers: { 'Accept': 'application/json' }
-      })
-        .then((res) => {
-          if (!res.ok) throw new Error('送信に失敗しました');
-          return res.json();
-        })
-        .then(() => {
-          messageBox.className = 'success';
-          messageBox.textContent = '送信が完了しました。ご入力ありがとうございました。担当者より折り返しご連絡いたします。';
-          messageBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          form.reset();
-          form.style.display = 'none';
-        })
-        .catch(() => {
-          messageBox.className = 'error';
-          messageBox.textContent = '送信に失敗しました。恐れ入りますが、時間をおいて再度お試しいただくか、直接メールにてご連絡ください。';
-          messageBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'この内容で送信する';
-        });
-    });
-  </script>
-</body>
-</html>
+            <button type="submit" class="fms">この内容で送信する</button>
+            <p class="fmp">ご入力いただいた情報は、お見積もり・ご提案のみに使用いたします。</p>
+          </form></div></section></main>
+<footer class="ft"><div class="wr"><a class="logo" href="index.html"><svg viewBox="100 122 330 276" aria-hidden="true"><rect x="120" y="140" width="180" height="180" transform="rotate(-4 210 230)"/><rect x="230" y="200" width="180" height="180" transform="rotate(3 320 290)" class="q2"/></svg><b>ガクサイト</b></a><nav aria-label="サイトマップ"><a href="works.html">実績</a><a href="tsukuru.html">HP制作</a><a href="entame.html" target="_blank" rel="noopener">エンタメ</a><a href="index.html">AI広告・SNS運用</a><a href="about.html">私たち</a><a href="contact.html">お問い合わせ</a></nav><small>© 2026 ガクサイト</small></div></footer>
+<script type="module" src="nav.js"></script><script type="module" src="pg.js"></script><script type="module" src="form.js"></script></body></html>

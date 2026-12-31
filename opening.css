@@ -1,0 +1,6 @@
+.nh .bg{display:none!important}.nh{background:#f6f7f7}.opc{position:absolute;left:0;top:0;z-index:5;pointer-events:none;transform-origin:0 0}
+.js.nh:not(.blt) .hd,.js.nh:not(.blt) .say{visibility:hidden!important}.nh:not(.opd) .cue{opacity:0!important;visibility:hidden!important}
+.nh .cue{left:auto;right:18px;transform:none;color:#111415}.nh .cue.q2 span{writing-mode:vertical-rl;letter-spacing:.14em}.nh .cue.q2{gap:10px}.nh .cue.q2 i{height:64px;background:#11141540}.nh .cue.q2 i::after{background:#111415}.nh .cue:focus-visible{outline-color:#0a74bd}
+@media(min-width:760px){.nh .cue{right:26px}}
+@media(max-width:759px) and (max-height:600px){.nh .cue{display:none}.nh .biz .ds article>div{padding-right:0;font-size:14px;line-height:1.6}.nh .biz .ds article{margin-top:16px}}
+@media(max-width:759px){.nh .cue{right:10px;font-size:14px}.nh .cue.q2 i{height:52px}.nh .ds article>div{padding-right:22px;box-sizing:border-box}.nh.at0:not(.nv-o) .mb2 .kg{opacity:1!important;visibility:visible!important}}
