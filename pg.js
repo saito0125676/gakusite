@@ -1,0 +1,9 @@
+import C,{Pen,TH}from'./char.js';
+// 4人の絵は止めて描く。最初の1枚だけ、手をふる小さな動き
+Object.assign(TH,{u:4,A:'#e03a22'});const o=C[1],RM=matchMedia('(prefers-reduced-motion:reduce)').matches,A=[...document.querySelectorAll('.il')];
+const T={0:.5,13:.5,1:.1},draw=(c,t)=>{const cs=getComputedStyle(c),pt=parseFloat(cs.paddingTop)||0,r=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight-pt,b=+c.dataset.b;if(w<10||h<10)return;const cw=Math.round(w*r),ch=Math.round(h*r);if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch}c.style.objectFit='contain';c.style.objectPosition='50% 100%';const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cw,ch);const[bw,bh]=o.box(b),m=b===0||b===13?1:.86,s=Math.min(cw/bw,ch/(bh+(b===1?14:0)))*m,g=b===0?1.2:(ch-bh*s)/2/s;x.setTransform(s,0,0,s,cw/2,ch-(b===0?1.5:Math.max(3,g))*s);o.draw(Pen(x,0,t,1,[0,0]),b)};
+const all=()=>A.forEach(c=>draw(c,T[c.dataset.b]??1.3));all();let k;addEventListener('resize',()=>{clearTimeout(k);k=setTimeout(all,120)});
+const L=A.filter(c=>c.classList.contains('live'));if(!RM&&L.length){let l=0;const f=n=>{if(n-l>110){l=n;for(const c of L){const r=c.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)draw(c,.5+n/2600)}}requestAnimationFrame(f)};requestAnimationFrame(f)}
+const io=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.fi').forEach(e=>io.observe(e));
+const tc=[...document.querySelectorAll('.tc a')];if(tc.length){const S=tc.map(a=>document.querySelector(a.getAttribute('href'))),u=()=>{let i=-1;S.forEach((s,j)=>{if(s.getBoundingClientRect().top<innerHeight*.4)i=j});tc.forEach((a,j)=>a.classList.toggle('on',i===j))};addEventListener('scroll',u,{passive:true});u()}
+window.__go=p=>scrollTo({top:p*(document.documentElement.scrollHeight-innerHeight),behavior:'instant'});window.__ready=true;
