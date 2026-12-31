@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>プレビュー（スマホ / PC） | ガクサイト</title>
+<style>
+html,body{margin:0;height:100%;background:#e9e9ee;font-family:system-ui,"Hiragino Sans","Yu Gothic UI",sans-serif;overflow:hidden}
+.wrap{display:flex;height:100%;align-items:center;justify-content:center;gap:32px}
+.stage{position:relative;flex:none}
+.dev{position:absolute;left:0;top:0;transform-origin:0 0;background:#111;box-shadow:0 20px 60px rgba(0,0,0,.35);box-sizing:border-box}
+.dev iframe{display:block;border:0;background:#fff}
+.sp .dev{width:410px;height:864px;padding:10px;border-radius:52px}.sp iframe{width:390px;height:844px;border-radius:42px}
+.pc .dev{width:1464px;height:924px;padding:12px;border-radius:20px}.pc iframe{width:1440px;height:900px;border-radius:9px}
+.panel{display:flex;flex-direction:column;gap:8px;width:210px;flex:none}
+.panel h1{font-size:14px;margin:0 0 4px;color:#333}
+.panel button,.panel a{font:inherit;font-size:14px;padding:9px 14px;border:1px solid #ccc;border-radius:8px;background:#fff;color:#222;cursor:pointer;text-align:left;text-decoration:none}
+.panel button:hover,.panel a:hover{background:#f4f4f8}.panel .on,.panel .on:hover{background:#222;color:#fff;border-color:#222}
+.panel .gap{margin-top:12px}.panel p{font-size:12px;line-height:1.6;color:#666;margin:6px 0 0}
+.row{display:flex;gap:6px}.row button{flex:1;text-align:center}.bgs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.bgs button{padding:6px 0;text-align:center;font-size:16px;line-height:1.2}.bgs i{display:block;height:14px;margin:0 6px 4px;border-radius:4px;border:1px solid #0002}.off{opacity:.35}#scs{grid-template-columns:repeat(7,1fr)}#scs i{margin:0 3px!important}</style></head>
+<body><div class="wrap" id="wrap"><div class="stage" id="stage"><div class="dev" id="dev"><iframe id="f" title="プレビュー"></iframe></div></div>
+<div class="panel"><h1>ページ</h1><button data-p="index.html">TOP</button><button data-p="tsukuru.html">HP制作</button><button data-p="works.html">実績</button><button data-p="entame.html">エンタメ（準備中）</button><div id="bgs" hidden></div><h1 class="gap">料金の見せ方</h1><div class="bgs"><button data-pr="1" title="いまのまま">①</button><button data-pr="2" title="数字をいちばん大きく">②</button><button data-pr="3" title="3つならべる">③</button><button data-pr="4" title="くらべる表">④</button><button data-pr="5" title="選ぶと値段が出る">⑤</button><button data-pr="6" title="青い背景">⑥</button><button data-pr="7" title="内わけを見せる">⑦</button><button data-pr="8" title="0円が主役">⑧</button></div><div class="row gap"><button data-v="sp">スマホ</button><button data-v="pc">PC</button></div><button id="re">↻ 再読み込み</button><a id="full" target="_blank" href="tsukuru.html">枠なしで開く ↗</a></div></div>
+<script>
+const $=i=>document.getElementById(i),f=$('f'),S={sp:[410,864],pc:[1464,924]},q=new URLSearchParams(location.search),PG=['index.html','tsukuru.html','works.html','entame.html'],A={p:PG.includes(q.get('p'))?q.get('p'):'index.html',pr:+(q.get('pr')||2),at:q.get('at')||'',cue:+(q.get('cue')||1),h:+(q.get('h')||2),v:q.get('v')==='pc'?'pc':'sp',n:+(q.get('n')??1)};
+const src=()=>A.p+(A.at==='hp'&&A.p==='index.html'?'?at=hp':A.at==='price'&&A.p==='tsukuru.html'?'?at=price':'');
+function ui(){sessionStorage.gsP=A.pr;sessionStorage.gsH=A.h;sessionStorage.gsU=A.n;sessionStorage.gsC=A.cue;for(const k in A)document.querySelectorAll('[data-'+k+']').forEach(b=>b.classList.toggle('on',b.dataset[k]===String(A[k])));$('bgs').classList.toggle('off',A.p==='entame.html');$('wrap').className='wrap '+A.v;$('full').href=src();history.replaceState(null,'','?'+new URLSearchParams(A));const[w,h]=S[A.v],s=Math.min(1,(innerHeight-40)/h,(innerWidth-210-32-48)/w);$('dev').style.transform='scale('+s+')';$('stage').style.width=w*s+'px';$('stage').style.height=h*s+'px'}
+const load=()=>{ui();const u=src();f.contentWindow.location.pathname.endsWith('/'+u)?f.contentWindow.location.reload():f.src=u};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{A.p=b.dataset.p;A.at='';load()});document.querySelectorAll('[data-cue]').forEach(b=>b.onclick=()=>{A.cue=+b.dataset.cue;A.p='index.html';load()});document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{A.h=+b.dataset.h;A.p='index.html';load()});document.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{A.pr=+b.dataset.pr;A.p='tsukuru.html';A.at='price';load()});for(const k of['n'])document.querySelectorAll('[data-'+k+']').forEach(b=>b.onclick=()=>{A[k]=+b.dataset[k];if(A.p==='entame.html')A.p='tsukuru.html';load()});document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{A.v=b.dataset.v;load()});
+$('re').onclick=()=>f.contentWindow.location.reload();addEventListener('resize',ui);
+f.addEventListener('load',()=>{let d;try{d=f.contentDocument;let n=f.contentWindow.location.pathname.split('/').pop()||'index.html';if(/^([mt]\dp)\.html$/.test(n))n='tsukuru.html';if(PG.includes(n)&&n!==A.p){A.p=n;ui()}const s=d.createElement('style');s.textContent='html{scrollbar-width:none}';d.head.append(s)}catch{}});load();
+</script></body></html>

@@ -1,0 +1,6 @@
+import C,{Pen,TH}from'./char.js';
+const R=document.documentElement,Q=2,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const b=document.createElement('button');b.type='button';b.className='cue q'+Q;b.setAttribute('aria-label','下へスクロールする');b.innerHTML=['<canvas aria-hidden="true"></canvas><span>下に、つづきます</span>','<span>スクロール</span><i></i>','<i></i>','<span>下へ、どうぞ。</span><i></i>'][Q-1];document.body.append(b);
+let on=null;const u=()=>{const v=scrollY<innerHeight*.12;if(v!==on){on=v;R.classList.toggle('at0',v);b.tabIndex=v?0:-1}};u();addEventListener('scroll',u,{passive:true});
+b.onclick=()=>{const l=window.__lenis,st=document.querySelector('.stage'),y=(st.offsetHeight-innerHeight)*Math.min(1,(window.__from||.3)+.035);l&&!RM?l.scrollTo(y,{duration:3.6,easing:t=>t<.5?2*t*t:1-2*(1-t)*(1-t)}):scrollTo({top:y,behavior:'instant'})};
+if(Q===1){Object.assign(TH,{u:4,A:'#e03a22'});const c=b.querySelector('canvas'),g=c.getContext('2d'),dr=t=>{const r=Math.min(2,devicePixelRatio||1),w=c.clientWidth*r,h=c.clientHeight*r;if(!w)return;if(c.width!==w){c.width=w;c.height=h}const k=w/206;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,h);g.setTransform(k,0,0,k,w/2,98*k);C[1].draw(Pen(g,0,t,1,[0,0]),0)};dr(.5);let l=0;if(!RM)requestAnimationFrame(function f(n){if(on&&n-l>110){l=n;dr(.5+n/2600)}requestAnimationFrame(f)});addEventListener('resize',()=>dr(.5))}

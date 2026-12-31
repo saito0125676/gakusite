@@ -1,0 +1,8 @@
+/* 文字は濃く。灰色と透かしは使わない。ふつうの太さの文字は少しだけ太らせる */
+body{-webkit-text-stroke:.35px}
+.lt,.pg{--ink:#111415!important;--sub:#111415!important}
+.hpz,.works,.sh2,.sh2 li small,.znt,.ft small,.tg li::after{color:#111415!important}.sh2 .go,.sh2 .go *{color:#fff!important}
+.works .cards p,.cards p,.see:hover{opacity:1!important}
+.znt{font-size:17px!important}
+.lt :is(h1,h2),.lt .st i,.lt .nav,.hd .nav{font-weight:700!important}.lt :is(h1,h2){letter-spacing:.03em!important}
+.m7 .ct{background:linear-gradient(100deg,#0668ad,#1f7ec2)!important}

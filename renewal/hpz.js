@@ -1,0 +1,16 @@
+import C,{Pen,TH}from'./char.js';
+const q=new URLSearchParams(location.search),N=4,S=document.querySelector('.hpz');
+const LD='新規制作から公開後の運用、集客のご提案まで。<span class="nb">つくって終わりにせず、</span>最後まで一緒に育てていきます。',go='<a class="mrw" href="tsukuru.html">HP制作をくわしく見る</a>',
+SV=[['ホームページ<wbr>新規制作','企業サイト・お店サイト・LPなど、目的に合わせて企画から制作します。'],['デザイン・<wbr>コーディング','オリジナルのデザインから、スマホにも対応したサイトの実装まで。'],['修正・<wbr>保守運用サポート','公開後の更新・運用も一緒に続けます。'],['SNSやチラシと<wbr>連動した<wbr>ご提案','ホームページに人が集まる仕組みをご提案します。']],
+FL=['お問い合わせ・<wbr>ヒアリング','お見積り・<wbr>ご契約','デザイン制作','コーディング・<wbr>実装','確認・修正','納品・公開','アフター<wbr>サポート'];
+const hd=(t='HP制作',l=LD)=>'<div class="zhh"><h2>'+t+'</h2><p>'+l+'</p></div>';
+const V=[,'',
+ hd()+'<ul class="zls">'+SV.map(s=>'<li><b>'+s[0]+'</b></li>').join('')+'</ul>'+go,
+ '<div class="zhh"><p class="zlb">HP制作</p><h2>ホームページの<wbr>ことを、<wbr>まるごと。</h2><p>'+LD+'</p>'+go+'</div><canvas aria-hidden="true"></canvas>',
+ hd()+'<ul class="znm"><li><p>月額</p><b>20,000<small>円から</small></b></li><li><p>製作費</p><b>0<small>円</small></b></li><li><p>解約費</p><b>0<small>円</small></b></li><li><p>追加料金</p><b>0<small>円</small></b></li></ul><p class="znt">0円の3つは、ライト・スタンダードプランの場合です。<wbr>解約費は、契約から2ヶ月を過ぎると0円になります。</p>'+go,
+ hd('ご依頼から<wbr>納品まで','簡易サイト(LPなど)は、最短24時間で形にします。')+'<ol class="zfw">'+FL.map((t,i)=>'<li><i>'+(i+1)+'</i><b>'+t+'</b></li>').join('')+'</ol>'+go,
+ '<div class="zbx">'+hd()+go+'</div><ul class="zg4">'+SV.map(s=>'<li><b>'+s[0]+'</b><p>'+s[1]+'</p></li>').join('')+'</ul>'][N];
+if(N===1)S.remove();else{S.classList.add('hz'+N);S.innerHTML=V;
+ const io=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px'});S.querySelectorAll('.zhh,li,.mrw,.znt,.zbx').forEach(e=>{const s=[...e.parentNode.children].indexOf(e);if(e.tagName==='LI')e.style.setProperty('--d',s*.07+'s');e.classList.add('rv');io.observe(e)});
+ const c=S.querySelector('canvas');if(c){Object.assign(TH,{u:4,A:'#e03a22'});const g=c.getContext('2d'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches,dr=t=>{const r=Math.min(2,devicePixelRatio||1),W=c.clientWidth*r|0,H=c.clientHeight*r|0;if(!W)return;if(c.width!==W||c.height!==H){c.width=W;c.height=H}const[bw,bh]=C[1].box(0),k=Math.min(W/bw,H/bh);g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);g.setTransform(k,0,0,k,W/2,H-1.5*k);C[1].draw(Pen(g,0,t,1,[0,0]),0)};dr(.5);addEventListener('resize',()=>dr(.5));let l=0;if(!RM)requestAnimationFrame(function f(n){if(n-l>110){l=n;const b=c.getBoundingClientRect();if(b.top<innerHeight&&b.bottom>0)dr(.5+n/2600)}requestAnimationFrame(f)})}}
+if(q.get('at')==='hp'){let off=false;['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,()=>off=true,{once:true,passive:true}));const t=setInterval(()=>{if(!window.__ready||!window.__lenis)return;clearInterval(t);[0,300,900,1800].forEach(d=>setTimeout(()=>{if(off)return;const e=document.querySelector(N===1?'.works':'.hpz');__lenis.resize();__lenis.scrollTo(scrollY+e.getBoundingClientRect().top+(innerWidth<760?60:60),{immediate:true,force:true})},d))},80)}
