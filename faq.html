@@ -5,17 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>よくある質問 | ガクサイト</title>
   <meta name="description" content="ガクサイトのよくある質問。制作期間、料金の支払いタイミング、解約について、学生運営の品質などにお答えします。">
-  <meta name="theme-color" content="#06243a">
+  <meta name="theme-color" content="#ffffff">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Pixelify+Sans:wght@500&family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css?v=2026122901">
-  <link rel="stylesheet" href="chara-sheet.css?v=2026120402">
-  <link rel="stylesheet" href="faq-quest.css?v=2026120402">
 </head>
-<body id="top" class="quest-page">
-  <header class="hd" data-on="ink">
+<body id="top">
+  <header class="hd" data-on="paper">
     <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="メニューを開く">
     <div class="hd-in">
       <a class="hd-brand" href="index.html" aria-label="ガクサイト トップへ">
@@ -52,7 +50,7 @@
   </header>
 
   <main>
-    <section class="ph" data-theme="ink" aria-labelledby="page-title">
+    <section class="ph" data-theme="paper" aria-labelledby="page-title">
       <div class="wrap">
         <ol class="crumb mono"><li><a href="index.html">Home</a></li><li aria-current="page">FAQ</li></ol>
         <p class="display" aria-hidden="true" data-split lang="en">FAQ<em class="c-orange">.</em></p>
@@ -63,116 +61,39 @@
       </div>
     </section>
 
-    <section class="sec sec--top0" data-theme="ink" aria-label="質問と回答">
+    <section class="sec sec--top0" data-theme="paper" aria-label="質問と回答">
       <div class="wrap">
-        <!-- RPG風のよくある質問(質問・答えはそのまま書き換えOK。サメ→カエル→タコの順に答える) -->
-        <div class="cs fq">
-          <div class="cs-window fq-intro">
-            <header class="cs-head">
-              <span>FAQ</span>
-              <span class="cs-no">6 QUESTIONS</span>
-            </header>
-            <p class="cs-msg">ようこそ、ガクサイトへ!<br>気になる質問をえらぶと、ガクザメ・ガクガエル・ガクだこがお答えします。</p>
-          </div>
-
-          <details class="fq-item" name="faq" open>
-            <summary class="cs-window fq-q">
-              <span class="fq-cursor" aria-hidden="true">▶</span>
-              <span class="fq-no">Q.01</span>
-              <span class="fq-text">どのくらいの期間で完成しますか?</span>
-              <span class="fq-mark" aria-hidden="true"></span>
-            </summary>
-            <div class="fq-a">
-              <figure class="fq-face">
-                <div class="cs-stage"><canvas class="cs-canvas" data-cs-sprite width="96" height="72" role="img" aria-label="海の中を泳ぐドット絵のサメ"></canvas></div>
-                <figcaption>ガクザメ</figcaption>
-              </figure>
-              <p class="cs-msg fq-msg" data-fq-type>LPなど簡易サイトは最短<strong>24時間</strong>で対応可能です。複数ページ構成の本格的なサイトは、ヒアリングから最短<strong>1週間</strong>を目安にしています。</p>
-            </div>
+        <div class="faq" data-rv>
+          <details open>
+            <summary><span class="mono">Q.01</span>どのくらいの期間で完成しますか?<i aria-hidden="true"></i></summary>
+            <p class="a">LPなど簡易サイトは最短<strong>24時間</strong>で対応可能です。複数ページ構成の本格的なサイトは、ヒアリングから最短<strong>1週間</strong>を目安にしています。</p>
           </details>
-          <details class="fq-item cs--frog" name="faq">
-            <summary class="cs-window fq-q">
-              <span class="fq-cursor" aria-hidden="true">▶</span>
-              <span class="fq-no">Q.02</span>
-              <span class="fq-text">月額以外に追加料金はかかりますか?</span>
-              <span class="fq-mark" aria-hidden="true"></span>
-            </summary>
-            <div class="fq-a">
-              <figure class="fq-face">
-                <div class="cs-stage"><canvas class="cs-canvas" data-cs-sprite="frog" width="96" height="72" role="img" aria-label="夕焼けの池でハスの葉に乗るドット絵のカエル"></canvas></div>
-                <figcaption>ガクガエル</figcaption>
-              </figure>
-              <p class="cs-msg fq-msg" data-fq-type>ライト・スタンダードプランは、追加料金は一切かかりません。製作費は無料で初期費用もかからず、サーバー管理・独自ドメイン取得を含む<strong>月額料金(ライト20,000円 / スタンダード35,000円)のみ</strong>です。修正・更新も、ライトは月5回、スタンダードは月7回まで無料です。予約・決済機能などが必要な場合は、オーダーメイドプランとして別途お見積りします。</p>
-            </div>
+          <details>
+            <summary><span class="mono">Q.02</span>月額以外に追加料金はかかりますか?<i aria-hidden="true"></i></summary>
+            <p class="a">ライト・スタンダードプランは、追加料金は一切かかりません。製作費は無料で初期費用もかからず、サーバー管理・独自ドメイン取得を含む<strong>月額料金(ライト20,000円 / スタンダード35,000円)のみ</strong>です。修正・更新も、ライトは月5回、スタンダードは月7回まで無料です。予約・決済機能などが必要な場合は、オーダーメイドプランとして別途お見積りします。</p>
           </details>
-          <details class="fq-item cs--octo" name="faq">
-            <summary class="cs-window fq-q">
-              <span class="fq-cursor" aria-hidden="true">▶</span>
-              <span class="fq-no">Q.03</span>
-              <span class="fq-text">契約後にやめたくなったらどうなりますか?</span>
-              <span class="fq-mark" aria-hidden="true"></span>
-            </summary>
-            <div class="fq-a">
-              <figure class="fq-face">
-                <div class="cs-stage"><canvas class="cs-canvas" data-cs-sprite="octo" width="96" height="72" role="img" aria-label="海の底でゆれるドット絵のタコ"></canvas></div>
-                <figcaption>ガクだこ</figcaption>
-              </figure>
-              <p class="cs-msg fq-msg" data-fq-type>最低契約期間は<strong>2ヶ月</strong>です。2ヶ月を過ぎれば、解約費・違約金は<strong>一切かかりません</strong>。2ヶ月以内でも、2ヶ月分の月額をお支払いいただければ、サイトの閉鎖・解約ができます。</p>
-            </div>
+          <details>
+            <summary><span class="mono">Q.03</span>契約後にやめたくなったらどうなりますか?<i aria-hidden="true"></i></summary>
+            <p class="a">最低契約期間は<strong>2ヶ月</strong>です。2ヶ月を過ぎれば、解約費・違約金は<strong>一切かかりません</strong>。2ヶ月以内でも、2ヶ月分の月額をお支払いいただければ、サイトの閉鎖・解約ができます。</p>
           </details>
-          <details class="fq-item" name="faq">
-            <summary class="cs-window fq-q">
-              <span class="fq-cursor" aria-hidden="true">▶</span>
-              <span class="fq-no">Q.04</span>
-              <span class="fq-text">学生が運営していると聞きましたが、品質は大丈夫ですか?</span>
-              <span class="fq-mark" aria-hidden="true"></span>
-            </summary>
-            <div class="fq-a">
-              <figure class="fq-face">
-                <div class="cs-stage"><canvas class="cs-canvas" data-cs-sprite width="96" height="72" role="img" aria-label="海の中を泳ぐドット絵のサメ"></canvas></div>
-                <figcaption>ガクザメ</figcaption>
-              </figure>
-              <p class="cs-msg fq-msg" data-fq-type>Web制作を学ぶ現役学生が企画・デザイン・コーディングまで担当しています。丁寧なヒアリングをもとに、お客様に満足いただけるホームページづくりに取り組んでいます。</p>
-            </div>
+          <details>
+            <summary><span class="mono">Q.04</span>学生が運営していると聞きましたが、品質は大丈夫ですか?<i aria-hidden="true"></i></summary>
+            <p class="a">Web制作を学ぶ現役学生が企画・デザイン・コーディングまで担当しています。丁寧なヒアリングをもとに、お客様に満足いただけるホームページづくりに取り組んでいます。</p>
           </details>
-          <details class="fq-item cs--frog" name="faq">
-            <summary class="cs-window fq-q">
-              <span class="fq-cursor" aria-hidden="true">▶</span>
-              <span class="fq-no">Q.05</span>
-              <span class="fq-text">写真や文章の準備は必要ですか?</span>
-              <span class="fq-mark" aria-hidden="true"></span>
-            </summary>
-            <div class="fq-a">
-              <figure class="fq-face">
-                <div class="cs-stage"><canvas class="cs-canvas" data-cs-sprite="frog" width="96" height="72" role="img" aria-label="夕焼けの池でハスの葉に乗るドット絵のカエル"></canvas></div>
-                <figcaption>ガクガエル</figcaption>
-              </figure>
-              <p class="cs-msg fq-msg" data-fq-type>ご用意いただける場合はそのまま活用いたします。ご用意がない場合も、ヒアリング内容をもとにこちらでご提案しますのでご安心ください。</p>
-            </div>
+          <details>
+            <summary><span class="mono">Q.05</span>写真や文章の準備は必要ですか?<i aria-hidden="true"></i></summary>
+            <p class="a">ご用意いただける場合はそのまま活用いたします。ご用意がない場合も、ヒアリング内容をもとにこちらでご提案しますのでご安心ください。</p>
           </details>
-          <details class="fq-item cs--octo" name="faq">
-            <summary class="cs-window fq-q">
-              <span class="fq-cursor" aria-hidden="true">▶</span>
-              <span class="fq-no">Q.06</span>
-              <span class="fq-text">相談だけでも大丈夫ですか?</span>
-              <span class="fq-mark" aria-hidden="true"></span>
-            </summary>
-            <div class="fq-a">
-              <figure class="fq-face">
-                <div class="cs-stage"><canvas class="cs-canvas" data-cs-sprite="octo" width="96" height="72" role="img" aria-label="海の底でゆれるドット絵のタコ"></canvas></div>
-                <figcaption>ガクだこ</figcaption>
-              </figure>
-              <p class="cs-msg fq-msg" data-fq-type>もちろんです。ご相談・お見積りは<strong>無料</strong>です。公式LINEやメールからお気軽にご連絡ください。</p>
-            </div>
+          <details>
+            <summary><span class="mono">Q.06</span>相談だけでも大丈夫ですか?<i aria-hidden="true"></i></summary>
+            <p class="a">もちろんです。ご相談・お見積りは<strong>無料</strong>です。公式LINEやメールからお気軽にご連絡ください。</p>
           </details>
-
-          <p class="fq-more"><a class="cs-window" href="contact.html">ほかにも聞きたいことがある</a></p>
         </div>
       </div>
     </section>
 
     <!-- ===== 締めの CTA ===== -->
-    <section class="cta" data-theme="ink" aria-labelledby="cta-title">
+    <section data-sheet class="cta t-pool" data-theme="pool" aria-labelledby="cta-title">
       <div class="wrap">
         <div class="head-row" style="border-top:1px solid var(--line-2);padding-top:18px">
           <span class="tag">Contact</span><span class="mono">Free consultation</span>
@@ -248,7 +169,5 @@
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="site.js?v=2026120402" defer></script>
   <script src="fx.js?v=2026120602" defer></script>
-  <script src="chara-sheet.js?v=2026110608" defer></script>
-  <script src="faq-quest.js?v=2026110608" defer></script>
 </body>
 </html>
